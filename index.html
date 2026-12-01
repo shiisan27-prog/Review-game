@@ -51,13 +51,73 @@
       };
     </script>
 
-    <!-- Firebase Realtime Database Compat SDK -->
+    <!-- Firebase App, Analytics, Realtime Database & Auth Compat SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
     <style>
       :root {
         --bg-image: url('https://i.postimg.cc/4NBn7K36/d92f59918b08f3e8ae48059d6bbbb270.jpg');
+        --theme-deep: #ec4899;
+        --theme-deep-hover: #db2777;
+        --theme-deep-dark: #be185d;
+        --theme-soft: #ff8fba;
+        --theme-bg-light: #fdf2f8;
+        --theme-bg-surface: #fff9fc;
+        --theme-bg-soft: #fce7f3;
+        --theme-glow-rgb: 236, 72, 153;
+        --theme-soft-rgb: 255, 143, 186;
+        --custom-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M13.5 23.5C13.5 23.5 3.8 17 3.8 9.8C3.8 6.4 6.4 4 9.5 4C11.5 4 12.9 5.1 13.5 6.4C14.1 5.1 15.5 4 17.5 4C20.6 4 23.2 6.4 23.2 9.8C23.2 17 13.5 23.5 13.5 23.5Z' fill='%23FF8FBA' stroke='%23FFFFFF' stroke-width='1.8'/%3E%3Cpath d='M22 2.5 L22.8 4.4 L24.8 5 L22.8 5.6 L22 7.5 L21.2 5.6 L19.2 5 L21.2 4.4 Z' fill='%23EC4899' stroke='%23FFFFFF' stroke-width='0.7'/%3E%3Ccircle cx='8.8' cy='8.6' r='1.4' fill='%23FDF2F8'/%3E%3C/svg%3E") 6 4, auto;
+      }
+
+      html[data-color-theme='lavender'] {
+        --theme-deep: #9333ea;
+        --theme-deep-hover: #7e22ce;
+        --theme-deep-dark: #6b21a8;
+        --theme-soft: #c084fc;
+        --theme-bg-light: #faf5ff;
+        --theme-bg-surface: #fdfaff;
+        --theme-bg-soft: #f3e8ff;
+        --theme-glow-rgb: 147, 51, 234;
+        --theme-soft-rgb: 192, 132, 252;
+      }
+
+      html[data-color-theme='sky'] {
+        --theme-deep: #0284c7;
+        --theme-deep-hover: #0369a1;
+        --theme-deep-dark: #075985;
+        --theme-soft: #7dd3fc;
+        --theme-bg-light: #f0f9ff;
+        --theme-bg-surface: #f8fcff;
+        --theme-bg-soft: #e0f2fe;
+        --theme-glow-rgb: 2, 132, 199;
+        --theme-soft-rgb: 125, 211, 252;
+      }
+
+      html[data-color-theme='mint'] {
+        --theme-deep: #059669;
+        --theme-deep-hover: #047857;
+        --theme-deep-dark: #065f46;
+        --theme-soft: #6ee7b7;
+        --theme-bg-light: #ecfdf5;
+        --theme-bg-surface: #f5fef9;
+        --theme-bg-soft: #d1fae5;
+        --theme-glow-rgb: 5, 150, 105;
+        --theme-soft-rgb: 110, 231, 183;
+      }
+
+      html[data-color-theme='peach'] {
+        --theme-deep: #ea580c;
+        --theme-deep-hover: #c2410c;
+        --theme-deep-dark: #9a3412;
+        --theme-soft: #fdba74;
+        --theme-bg-light: #fff7ed;
+        --theme-bg-surface: #fffbf5;
+        --theme-bg-soft: #ffedd5;
+        --theme-glow-rgb: 234, 88, 12;
+        --theme-soft-rgb: 253, 186, 116;
       }
 
       /* Hình nền toàn trang cố định, giữ nguyên độ sắc nét (KHÔNG blur) */
@@ -76,7 +136,7 @@
         background-color: #1A0D18;
       }
 
-      /* Con trỏ chuột hình trái tim & ngôi sao hồng pastel (SVG inline) cho máy tính */
+      /* Con trỏ chuột tùy chỉnh (SVG inline) cho giao diện máy tính */
       @media (pointer: fine) {
         body,
         a,
@@ -85,7 +145,7 @@
         input[type='checkbox'],
         input[type='radio'],
         select {
-          cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M13.5 23.5C13.5 23.5 3.8 17 3.8 9.8C3.8 6.4 6.4 4 9.5 4C11.5 4 12.9 5.1 13.5 6.4C14.1 5.1 15.5 4 17.5 4C20.6 4 23.2 6.4 23.2 9.8C23.2 17 13.5 23.5 13.5 23.5Z' fill='%23FF8FBA' stroke='%23FFFFFF' stroke-width='1.8'/%3E%3Cpath d='M22 2.5 L22.8 4.4 L24.8 5 L22.8 5.6 L22 7.5 L21.2 5.6 L19.2 5 L21.2 4.4 Z' fill='%23EC4899' stroke='%23FFFFFF' stroke-width='0.7'/%3E%3Ccircle cx='8.8' cy='8.6' r='1.4' fill='%23FDF2F8'/%3E%3C/svg%3E") 6 4, auto;
+          cursor: var(--custom-cursor);
         }
       }
 
@@ -215,7 +275,7 @@
         justify-content: center;
         border-radius: 9999px;
         padding: 2.5px;
-        background: linear-gradient(135deg, #FF8FBA 0%, #FDE68A 48%, #EC4899 100%);
+        background: linear-gradient(135deg, var(--theme-soft) 0%, #FDE68A 48%, var(--theme-deep) 100%);
         animation: avatarHaloGlow 3s ease-in-out infinite;
         transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
       }
@@ -227,17 +287,17 @@
       .avatar-orbit-star {
         position: absolute;
         pointer-events: none;
-        filter: drop-shadow(0 0 4px rgba(255, 143, 186, 0.95));
+        filter: drop-shadow(0 0 4px rgba(var(--theme-soft-rgb), 0.95));
         animation: starOrbitTwinkle 2.2s ease-in-out infinite;
       }
 
       /* Thẻ tâm trạng / Trạng thái hiện tại dưới Avatar */
       @keyframes statusBubbleGlow {
         0%, 100% {
-          box-shadow: 0 2px 10px rgba(255, 143, 186, 0.28), 0 0 0 1px rgba(255, 143, 186, 0.35);
+          box-shadow: 0 2px 10px rgba(var(--theme-soft-rgb), 0.28), 0 0 0 1px rgba(var(--theme-soft-rgb), 0.35);
         }
         50% {
-          box-shadow: 0 4px 16px rgba(236, 72, 153, 0.42), 0 0 12px rgba(253, 230, 138, 0.45);
+          box-shadow: 0 4px 16px rgba(var(--theme-glow-rgb), 0.42), 0 0 12px rgba(253, 230, 138, 0.45);
         }
       }
 
@@ -250,127 +310,104 @@
         content: '';
         position: absolute;
         top: -5px;
-        left: 24px;
+        left: 16px;
         width: 9px;
         height: 9px;
         transform: rotate(45deg);
-        background: #FFF0F6;
-        border-top: 1px solid rgba(255, 143, 186, 0.85);
-        border-left: 1px solid rgba(255, 143, 186, 0.85);
+        background: var(--theme-bg-light);
+        border-top: 1px solid rgba(var(--theme-soft-rgb), 0.85);
+        border-left: 1px solid rgba(var(--theme-soft-rgb), 0.85);
       }
 
       html.dark .status-sparkle-bubble::before {
         background: #361733;
-        border-top-color: rgba(255, 143, 186, 0.55);
-        border-left-color: rgba(255, 143, 186, 0.55);
+        border-top-color: rgba(var(--theme-soft-rgb), 0.55);
+        border-left-color: rgba(var(--theme-soft-rgb), 0.55);
       }
 
-      /* Nút điều hướng trang trí cụm ngôi sao & ngọc 3D pastel lấp lánh */
-      @keyframes starNavBounce {
+      /* Nút điều hướng nền hồng phấn/pastel bo tròn tối giản, viền sáng nhẹ, hiệu ứng nhún nhảy */
+      @keyframes navPastelBounce {
         0% {
           transform: translateY(0) scale(1);
         }
         45% {
-          transform: translateY(-4px) scale(1.08) rotate(-1.5deg);
+          transform: translateY(-3px) scale(1.05);
         }
         75% {
-          transform: translateY(-1.5px) scale(1.05) rotate(1deg);
+          transform: translateY(-1px) scale(1.02);
         }
         100% {
-          transform: translateY(-2.5px) scale(1.06) rotate(0deg);
+          transform: translateY(-2px) scale(1.03);
         }
       }
 
-      @keyframes starGemSparkle {
-        0%, 100% {
-          filter: drop-shadow(0 0 3px rgba(255, 143, 186, 0.55)) brightness(1);
-        }
-        50% {
-          filter: drop-shadow(0 0 9px rgba(236, 72, 153, 0.85)) brightness(1.1);
-        }
-      }
-
-      .nav-star-btn {
+      .nav-pastel-btn {
         position: relative;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         text-align: center;
-        background: transparent;
-        color: #EC4899;
-        font-weight: 800;
-      }
-
-      .nav-star-btn::before {
-        content: '';
-        position: absolute;
-        inset: -4px -8px;
-        z-index: 0;
-        pointer-events: none;
-        background-image: url('https://i.postimg.cc/hv6zNPGg/c3c8b32612efbdae3902868ef217741d.jpg');
-        background-size: contain;
-        background-repeat: no-repeat;
-        background-position: center;
-        mix-blend-mode: multiply;
-        opacity: 0.95;
-        transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 250ms ease, opacity 250ms ease;
-      }
-
-      html.dark .nav-star-btn::before {
-        mix-blend-mode: normal;
-        -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 45%, transparent 94%);
-        mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 45%, transparent 94%);
-        opacity: 0.9;
-      }
-
-      .nav-star-btn > span {
-        position: relative;
-        z-index: 10;
-        transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
-        text-shadow:
-          -1.5px -1.5px 0 rgba(255, 255, 255, 0.98),
-          1.5px -1.5px 0 rgba(255, 255, 255, 0.98),
-          -1.5px 1.5px 0 rgba(255, 255, 255, 0.98),
-          1.5px 1.5px 0 rgba(255, 255, 255, 0.98),
-          0 0 8px rgba(255, 255, 255, 0.98),
-          0 0 14px rgba(255, 255, 255, 0.92),
-          0 2px 5px rgba(131, 24, 67, 0.28);
-      }
-
-      .nav-star-btn:hover::before {
-        transform: scale(1.14) rotate(2deg);
-        opacity: 1;
-        animation: starGemSparkle 1.3s ease-in-out infinite;
-      }
-
-      .nav-star-btn:hover > span {
-        animation: starNavBounce 420ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      }
-
-      .nav-star-btn:active > span {
-        transform: translateY(-1px) scale(1.02);
-      }
-
-      .nav-star-btn.is-active {
-        color: #BE185D;
-      }
-
-      .nav-star-btn.is-active::before {
-        opacity: 1;
-        transform: scale(1.06);
-        filter: drop-shadow(0 0 7px rgba(236, 72, 153, 0.62));
-      }
-
-      .nav-star-btn.is-active::after {
-        content: '';
-        position: absolute;
-        left: 20%;
-        right: 20%;
-        bottom: 2px;
-        height: 2.5px;
         border-radius: 9999px;
-        background: linear-gradient(90deg, transparent, #EC4899, transparent);
-        z-index: 10;
+        background: linear-gradient(135deg, var(--theme-bg-surface) 0%, var(--theme-bg-soft) 100%);
+        border: 1.5px solid rgba(var(--theme-soft-rgb), 0.72);
+        color: var(--theme-deep);
+        font-weight: 800;
+        box-shadow:
+          0 2px 8px rgba(var(--theme-soft-rgb), 0.22),
+          inset 0 1px 0 rgba(255, 255, 255, 0.92);
+        transition:
+          transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+          background 220ms ease,
+          border-color 220ms ease,
+          box-shadow 220ms ease,
+          color 220ms ease;
+      }
+
+      html.dark .nav-pastel-btn {
+        background: linear-gradient(135deg, rgba(54, 23, 51, 0.92) 0%, rgba(38, 19, 36, 0.95) 100%);
+        border-color: rgba(var(--theme-soft-rgb), 0.45);
+        color: var(--theme-soft);
+        box-shadow:
+          0 2px 8px rgba(0, 0, 0, 0.25),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+
+      .nav-pastel-btn:hover {
+        animation: navPastelBounce 360ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        border-color: var(--theme-deep);
+        box-shadow:
+          0 5px 14px rgba(var(--theme-glow-rgb), 0.28),
+          inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      }
+
+      html.dark .nav-pastel-btn:hover {
+        border-color: var(--theme-soft);
+        box-shadow:
+          0 5px 14px rgba(var(--theme-glow-rgb), 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      }
+
+      .nav-pastel-btn:active {
+        animation: none;
+        transform: translateY(1px) scale(0.95);
+      }
+
+      .nav-pastel-btn.is-active {
+        background: linear-gradient(135deg, var(--theme-bg-soft) 0%, rgba(var(--theme-soft-rgb), 0.36) 100%);
+        border-color: var(--theme-deep);
+        color: var(--theme-deep-dark);
+        box-shadow:
+          0 3px 10px rgba(var(--theme-glow-rgb), 0.28),
+          inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      }
+
+      html.dark .nav-pastel-btn.is-active {
+        background: linear-gradient(135deg, rgba(var(--theme-glow-rgb), 0.34) 0%, rgba(var(--theme-soft-rgb), 0.22) 100%);
+        border-color: var(--theme-soft);
+        color: #FFFFFF;
+        box-shadow:
+          0 3px 12px rgba(var(--theme-glow-rgb), 0.42),
+          inset 0 1px 0 rgba(255, 255, 255, 0.16);
       }
 
       /* Nút Lên đầu trang bé mèo trắng thắt nơ hồng */
@@ -509,23 +546,109 @@
         box-shadow: 0 24px 64px rgba(236, 72, 153, 0.24);
       }
 
-      /* Thanh cuộn hồng pastel */
+      /* Lớp phủ làm mờ nền khi mở Menu đầu trang */
+      .header-menu-backdrop {
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+
+      /* Hiệu ứng trượt ngăn kéo Tủ Game Yêu Thích */
+      @keyframes drawerSlideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(36px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .drawer-slide-right {
+        animation: drawerSlideInRight 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      /* Đồng bộ bảng màu Theme (khi chọn khác Hồng Anh Đào) */
+      html[data-color-theme]:not([data-color-theme='pink']) .text-\[\#EC4899\],
+      html[data-color-theme]:not([data-color-theme='pink']) .hover\:text-\[\#EC4899\]:hover {
+        color: var(--theme-deep) !important;
+      }
+      html[data-color-theme]:not([data-color-theme='pink']) .text-\[\#FF8FBA\] {
+        color: var(--theme-soft) !important;
+      }
+      html[data-color-theme]:not([data-color-theme='pink']) .bg-\[\#EC4899\] {
+        background-color: var(--theme-deep) !important;
+      }
+      html[data-color-theme]:not([data-color-theme='pink']) .bg-\[\#FF8FBA\] {
+        background-color: var(--theme-soft) !important;
+      }
+      html[data-color-theme]:not([data-color-theme='pink']) .bg-\[\#FDF2F8\],
+      html[data-color-theme]:not([data-color-theme='pink']) .bg-\[\#FFF9FC\],
+      html[data-color-theme]:not([data-color-theme='pink']) .bg-\[\#FFF7FB\] {
+        background-color: var(--theme-bg-surface) !important;
+      }
+      html.dark[data-color-theme]:not([data-color-theme='pink']) .dark\:bg-darkSurface,
+      html.dark[data-color-theme]:not([data-color-theme='pink']) .dark\:bg-\[\#221020\],
+      html.dark[data-color-theme]:not([data-color-theme='pink']) .dark\:bg-\[\#241222\],
+      html.dark[data-color-theme]:not([data-color-theme='pink']) .dark\:bg-\[\#261324\] {
+        background-color: #22162b !important;
+      }
+      html.dark[data-color-theme]:not([data-color-theme='pink']) .dark\:text-\[\#FF8FBA\] {
+        color: var(--theme-soft) !important;
+      }
+      html[data-color-theme]:not([data-color-theme='pink']) .border-\[\#FF8FBA\],
+      html[data-color-theme]:not([data-color-theme='pink']) .border-\[\#FF8FBA\]\/70,
+      html[data-color-theme]:not([data-color-theme='pink']) .border-\[\#FF8FBA\]\/80,
+      html[data-color-theme]:not([data-color-theme='pink']) .border-\[\#FF8FBA\]\/60,
+      html[data-color-theme]:not([data-color-theme='pink']) .border-\[\#FF8FBA\]\/45,
+      html[data-color-theme]:not([data-color-theme='pink']) .border-\[\#FF8FBA\]\/30 {
+        border-color: rgba(var(--theme-soft-rgb), 0.72) !important;
+      }
+      html[data-color-theme]:not([data-color-theme='pink']) .from-\[\#FF8FBA\] {
+        --tw-gradient-from: var(--theme-soft) var(--tw-gradient-from-position) !important;
+      }
+      html[data-color-theme]:not([data-color-theme='pink']) .to-\[\#EC4899\] {
+        --tw-gradient-to: var(--theme-deep) var(--tw-gradient-to-position) !important;
+      }
+      html[data-color-theme]:not([data-color-theme='pink']) .wonderland-title {
+        text-shadow:
+          0 2px 14px rgba(var(--theme-glow-rgb), 0.85),
+          0 0 30px rgba(var(--theme-soft-rgb), 0.95),
+          0 3px 6px rgba(30, 15, 48, 0.55);
+      }
+      html[data-color-theme]:not([data-color-theme='pink']) .vinyl-disc-surface {
+        background:
+          radial-gradient(circle at center,
+            transparent 0 26%,
+            rgba(255, 255, 255, 0.55) 26.5% 27.5%,
+            transparent 28% 46%,
+            rgba(var(--theme-glow-rgb), 0.25) 46.5% 47.5%,
+            transparent 48% 70%,
+            rgba(var(--theme-glow-rgb), 0.28) 70.5% 71.5%,
+            transparent 72%),
+          conic-gradient(from 15deg, var(--theme-bg-soft) 0deg, var(--theme-soft) 80deg, var(--theme-bg-light) 160deg, var(--theme-soft) 250deg, var(--theme-bg-soft) 360deg);
+        box-shadow:
+          0 6px 18px rgba(var(--theme-glow-rgb), 0.38),
+          inset 0 0 8px rgba(255, 255, 255, 0.75);
+      }
+
+      /* Thanh cuộn theo màu Theme */
       ::-webkit-scrollbar {
         width: 8px;
         height: 8px;
       }
       ::-webkit-scrollbar-track {
-        background: #FDF2F8;
+        background: var(--theme-bg-light);
       }
       html.dark ::-webkit-scrollbar-track {
         background: #1A0D18;
       }
       ::-webkit-scrollbar-thumb {
-        background: #FF8FBA;
+        background: var(--theme-soft);
         border-radius: 9999px;
       }
       ::-webkit-scrollbar-thumb:hover {
-        background: #EC4899;
+        background: var(--theme-deep);
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -535,8 +658,7 @@
         .glow-soft,
         .avatar-sparkle-frame,
         .avatar-orbit-star,
-        .nav-star-btn:hover::before,
-        .nav-star-btn:hover > span,
+        .nav-pastel-btn:hover,
         .back-to-top-kitty-frame,
         #back-to-top-btn:hover .back-to-top-kitty-frame,
         .vinyl-disc-spin,
@@ -565,24 +687,16 @@
          TOP BAR NAVIGATION (3-ZONE)
          ========================================================= -->
     <header class="sticky top-0 z-40 border-b border-[#FF8FBA]/45 dark:border-[#FF8FBA]/25 bg-[#FFF7FB] dark:bg-[#221020] shadow-sm">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-1.5 flex items-center justify-between gap-3 sm:gap-6">
-        <!-- Zone 1: Brand + Avatar giới thiệu viền sao lấp lánh -->
-        <div class="flex items-center gap-3 shrink-0">
-          <a
-            href="#explore"
-            onclick="switchView('explore'); return false;"
-            class="font-wonderland text-2xl sm:text-3xl tracking-wide text-[#EC4899] dark:text-[#FF8FBA] whitespace-nowrap shrink-0"
-          >
-            Iihs Verse
-          </a>
-
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-1.5 pb-1 flex items-center justify-between gap-2 sm:gap-4">
+        <!-- Zone 1: Avatar bên trái ngoài cùng + Tên thương hiệu "Iihs Verse" kế bên phải -->
+        <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
           <button
             type="button"
             id="header-avatar-btn"
             onclick="openProfilePage()"
             title="Xem hồ sơ giới thiệu Iihs Verse"
             aria-label="Mở trang giới thiệu Avatar Iihs Verse"
-            class="avatar-sparkle-frame w-10 h-10 sm:w-11 sm:h-11 shrink-0 focus:outline-none focus:ring-2 focus:ring-[#EC4899]/60"
+            class="avatar-sparkle-frame w-9 h-9 sm:w-10 sm:h-10 shrink-0 focus:outline-none focus:ring-2 focus:ring-[#EC4899]/60"
           >
             <img
               id="header-avatar-img"
@@ -593,10 +707,10 @@
               class="w-full h-full rounded-full object-cover bg-[#FDF2F8] dark:bg-darkCard border-2 border-white dark:border-[#221020]"
             />
             <!-- Ngôi sao lấp lánh quanh viền tròn -->
-            <svg class="avatar-orbit-star w-3.5 h-3.5 text-[#FDE68A] -top-1.5 -right-1.5" style="animation-delay: 0s;" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="avatar-orbit-star w-3 h-3 text-[#FDE68A] -top-1.5 -right-1" style="animation-delay: 0s;" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z" />
             </svg>
-            <svg class="avatar-orbit-star w-3 h-3 text-[#FF8FBA] -bottom-1 -left-1.5" style="animation-delay: 0.7s;" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="avatar-orbit-star w-2.5 h-2.5 text-[#FF8FBA] -bottom-1 -left-1" style="animation-delay: 0.7s;" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z" />
             </svg>
             <svg class="avatar-orbit-star w-2.5 h-2.5 text-white -top-1 -left-1" style="animation-delay: 1.3s;" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -606,15 +720,23 @@
               <path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z" />
             </svg>
           </button>
+
+          <a
+            href="#explore"
+            onclick="switchView('explore'); return false;"
+            class="font-wonderland text-xl sm:text-3xl tracking-wide text-[#EC4899] dark:text-[#FF8FBA] whitespace-nowrap shrink-0"
+          >
+            Iihs Verse
+          </a>
         </div>
 
-        <!-- Zone 2: Nav Links (Cụm ngôi sao & ngọc 3D pastel lấp lánh) -->
-        <nav class="hidden md:flex items-center gap-4 text-sm">
+        <!-- Zone 2: Nav Links hồng pastel bo tròn tối giản, gọn gàng -->
+        <nav class="hidden md:flex items-center gap-2 lg:gap-2.5 text-xs">
           <button
             type="button"
             data-nav="explore"
             onclick="switchView('explore')"
-            class="nav-link nav-star-btn is-active min-w-[108px] h-12 px-4 whitespace-nowrap shrink-0"
+            class="nav-link nav-pastel-btn is-active h-8 px-3.5 whitespace-nowrap shrink-0"
           >
             <span>Trang Chủ</span>
           </button>
@@ -622,7 +744,7 @@
             type="button"
             data-nav="favorites"
             onclick="switchView('favorites')"
-            class="nav-link nav-star-btn min-w-[120px] h-12 px-4 whitespace-nowrap shrink-0"
+            class="nav-link nav-pastel-btn h-8 px-3.5 whitespace-nowrap shrink-0"
           >
             <span>Yêu Thích (<span id="nav-fav-count" class="tabular-nums">0</span>)</span>
           </button>
@@ -630,34 +752,34 @@
             type="button"
             data-nav="forum"
             onclick="switchView('forum')"
-            class="nav-link nav-star-btn min-w-[108px] h-12 px-4 whitespace-nowrap shrink-0"
+            class="nav-link nav-pastel-btn h-8 px-3.5 whitespace-nowrap shrink-0"
           >
             <span>Diễn Đàn</span>
           </button>
           <button
             type="button"
             onclick="openAnnouncementsModal()"
-            class="nav-star-btn min-w-[108px] h-12 px-4 whitespace-nowrap shrink-0"
+            class="nav-pastel-btn h-8 px-3.5 whitespace-nowrap shrink-0"
           >
             <span>Thông Báo</span>
           </button>
         </nav>
 
-        <!-- Zone 3: Admin Actions (Ẩn hoàn toàn với người thường) + Nút Dark Mode tròn nhỏ gọn -->
+        <!-- Zone 3: Admin Actions (Ẩn hoàn toàn với người thường) + 1 nút Menu tác vụ gọn ở góc phải -->
         <div class="flex items-center gap-2 shrink-0">
           <!-- Chỉ hiện sau khi nhập đúng mật khẩu Admin 27122007 -->
           <div id="admin-unlocked-actions" class="hidden items-center gap-2">
             <button
               type="button"
               onclick="openAdminNewPost()"
-              class="px-3 py-1.5 rounded-xl text-xs font-extrabold text-white bg-[#EC4899] hover:bg-pink-600 shadow-sm shadow-[#EC4899]/30 transition-all whitespace-nowrap shrink-0"
+              class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold text-white bg-[#EC4899] hover:bg-pink-600 shadow-sm shadow-[#EC4899]/30 transition-all whitespace-nowrap shrink-0"
             >
               + Đăng bài mới
             </button>
             <button
               type="button"
               onclick="openAdminPanel()"
-              class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-[#FF8FBA] bg-[#FDF2F8] dark:bg-darkCard text-[#EC4899] dark:text-[#FF8FBA] hover:bg-pink-100 dark:hover:bg-pink-950/60 transition-colors whitespace-nowrap shrink-0"
+              class="px-2.5 py-1 rounded-xl text-[11px] font-bold border border-[#FF8FBA] bg-[#FDF2F8] dark:bg-darkCard text-[#EC4899] dark:text-[#FF8FBA] hover:bg-pink-100 dark:hover:bg-pink-950/60 transition-colors whitespace-nowrap shrink-0"
             >
               Quản trị
             </button>
@@ -665,71 +787,329 @@
 
           <button
             type="button"
-            id="theme-toggle-btn"
-            onclick="toggleTheme()"
-            aria-label="Chuyển chế độ Sáng / Tối"
-            title="Chuyển Sáng / Tối"
-            class="w-8 h-8 rounded-full flex items-center justify-center border border-[#FF8FBA]/70 dark:border-[#FF8FBA]/45 bg-[#FDF2F8] dark:bg-darkCard text-[#FF8FBA] hover:text-[#EC4899] hover:scale-105 hover:bg-pink-100 dark:hover:bg-pink-950/60 shadow-sm transition-all shrink-0"
+            id="header-actions-menu-btn"
+            onclick="toggleHeaderMenu()"
+            aria-expanded="false"
+            aria-controls="header-menu-overlay"
+            aria-label="Mở menu tùy chỉnh giao diện"
+            title="Menu tùy chỉnh giao diện"
+            class="w-9 h-9 rounded-full flex items-center justify-center border-2 border-[#FF8FBA]/80 dark:border-[#FF8FBA]/50 bg-[#FDF2F8] dark:bg-darkCard text-[#EC4899] dark:text-[#FF8FBA] hover:scale-105 hover:border-[#EC4899] shadow-sm transition-all shrink-0"
           >
-            <svg class="w-4 h-4 hidden dark:block" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 3a1 1 0 011 1v1a1 1 0 11-2 0V4a1 1 0 011-1zm0 15a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm9-7a1 1 0 010 2h-1a1 1 0 110-2h1zM5 12a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zm13.364 5.95a1 1 0 01-1.414 0l-.707-.707a1 1 0 111.414-1.414l.707.707a1 1 0 010 1.414zM7.757 7.343a1 1 0 01-1.414 0l-.707-.707A1 1 0 017.05 5.222l.707.707a1 1 0 010 1.414zm10.607-2.121a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM7.757 16.657a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-            </svg>
-            <svg class="w-4 h-4 block dark:hidden" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="4" width="6.5" height="6.5" rx="2" />
+              <rect x="13.5" y="4" width="6.5" height="6.5" rx="2" />
+              <rect x="4" y="13.5" width="6.5" height="6.5" rx="2" />
+              <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2" />
             </svg>
           </button>
         </div>
       </div>
 
-      <!-- Thẻ tâm trạng / Trạng thái hiện tại ngay bên dưới Avatar + Nút bật/tắt hiệu ứng hạt rơi ngay dưới Dark Mode -->
-      <div id="header-status-row" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2 flex items-center justify-between gap-2">
+      <!-- Thẻ tâm trạng / Trạng thái hiện tại ngay bên dưới Avatar ở góc trái -->
+      <div id="header-status-row" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-1.5 flex items-center justify-start">
         <button
           type="button"
           id="header-status-widget"
           onclick="openProfilePage()"
           title="Xem trang giới thiệu"
-          class="status-sparkle-bubble ml-[78px] sm:ml-[96px] max-w-[calc(100%-7.5rem)] sm:max-w-md inline-flex items-center gap-1.5 px-3 py-1 rounded-2xl text-[11px] sm:text-xs font-semibold text-[#9D174D] dark:text-pink-100 bg-gradient-to-r from-[#FFF0F6] via-[#FDF2F8] to-[#FCE7F3] dark:from-[#361733] dark:to-[#2B1229] border border-[#FF8FBA]/80 dark:border-[#FF8FBA]/50 hover:border-[#EC4899] transition-colors text-left"
+          class="status-sparkle-bubble ml-0 sm:ml-0.5 max-w-[92%] sm:max-w-md inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-2xl text-[11px] font-semibold text-[#9D174D] dark:text-pink-100 bg-gradient-to-r from-[#FFF0F6] via-[#FDF2F8] to-[#FCE7F3] dark:from-[#361733] dark:to-[#2B1229] border border-[#FF8FBA]/80 dark:border-[#FF8FBA]/50 hover:border-[#EC4899] transition-colors text-left"
         >
           <svg class="w-3 h-3 text-[#EC4899] dark:text-[#FF8FBA] shrink-0 twinkle-star" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z" />
           </svg>
           <span id="header-status-text" class="truncate">Đang cày lại Stardew Valley ~</span>
         </button>
-
-        <!-- Tiện ích cho người xem: nút icon nhỏ xinh ngay dưới nút Dark Mode để bật/tắt hiệu ứng hạt rơi -->
-        <button
-          type="button"
-          id="visitor-weather-toggle-btn"
-          onclick="toggleVisitorWeather()"
-          aria-label="Bật / Tắt hiệu ứng hạt rơi trang trí"
-          title="Bật / Tắt hiệu ứng hạt rơi"
-          class="ml-auto w-7 h-7 mr-0.5 rounded-full flex items-center justify-center border border-[#FF8FBA]/70 dark:border-[#FF8FBA]/45 bg-[#FDF2F8] dark:bg-darkCard text-[#EC4899] dark:text-[#FF8FBA] hover:scale-105 hover:bg-pink-100 dark:hover:bg-pink-950/60 shadow-sm transition-all shrink-0"
-        >
-          <svg id="weather-icon-on" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2L14.2 8.2L20.5 10.5L14.2 12.8L12 19L9.8 12.8L3.5 10.5L9.8 8.2L12 2ZM19 15L20 17.5L22.5 18.5L20 19.5L19 22L18 19.5L15.5 18.5L18 17.5L19 15ZM5.5 3.5L6.2 5.3L8 6L6.2 6.7L5.5 8.5L4.8 6.7L3 6L4.8 5.3L5.5 3.5Z" />
-          </svg>
-          <svg id="weather-icon-off" class="w-3.5 h-3.5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M12 3l1.8 4.8L18.5 9.6l-3.4 1.3M9.8 14.2L12 20l1.4-3.7" />
-          </svg>
-        </button>
       </div>
 
-      <!-- Mobile Sub-Nav (Cụm ngôi sao & ngọc 3D pastel lấp lánh) -->
-      <div class="flex md:hidden items-center justify-around gap-1.5 border-t border-[#FF8FBA]/30 dark:border-[#FF8FBA]/20 py-2 px-2 text-[11px] bg-[#FFF7FB] dark:bg-[#221020]">
-        <button type="button" data-nav="explore" onclick="switchView('explore')" class="nav-link-mobile nav-star-btn is-active flex-1 h-10 px-2 whitespace-nowrap">
+      <!-- Mobile Sub-Nav hồng pastel bo tròn nhỏ gọn, cân đối -->
+      <div class="flex md:hidden items-center justify-around gap-1.5 border-t border-[#FF8FBA]/30 dark:border-[#FF8FBA]/20 py-1.5 px-2 text-[10.5px] bg-[#FFF7FB] dark:bg-[#221020]">
+        <button type="button" data-nav="explore" onclick="switchView('explore')" class="nav-link-mobile nav-pastel-btn is-active flex-1 h-7 px-2 whitespace-nowrap">
           <span>Trang Chủ</span>
         </button>
-        <button type="button" data-nav="favorites" onclick="switchView('favorites')" class="nav-link-mobile nav-star-btn flex-1 h-10 px-2 whitespace-nowrap">
+        <button type="button" data-nav="favorites" onclick="switchView('favorites')" class="nav-link-mobile nav-pastel-btn flex-1 h-7 px-2 whitespace-nowrap">
           <span>Yêu Thích (<span id="mobile-fav-count" class="tabular-nums">0</span>)</span>
         </button>
-        <button type="button" data-nav="forum" onclick="switchView('forum')" class="nav-link-mobile nav-star-btn flex-1 h-10 px-2 whitespace-nowrap">
+        <button type="button" data-nav="forum" onclick="switchView('forum')" class="nav-link-mobile nav-pastel-btn flex-1 h-7 px-2 whitespace-nowrap">
           <span>Diễn Đàn</span>
         </button>
-        <button type="button" onclick="openAnnouncementsModal()" class="nav-star-btn flex-1 h-10 px-2 whitespace-nowrap">
+        <button type="button" onclick="openAnnouncementsModal()" class="nav-pastel-btn flex-1 h-7 px-2 whitespace-nowrap">
           <span>Thông Báo</span>
         </button>
       </div>
     </header>
+
+    <!-- =========================================================
+         MENU NỔI TÙY CHỈNH Ở GÓC PHẢI ĐẦU TRANG (LÀM MỜ NỀN TOÀN TRANG)
+         7 nút hình tròn kích thước bằng nhau, nhỏ gọn & cân đối
+         ========================================================= -->
+    <div
+      id="header-menu-overlay"
+      onclick="if (event.target === this) closeHeaderMenu();"
+      class="hidden fixed inset-0 z-[65] header-menu-backdrop bg-pink-950/20 dark:bg-black/45 transition-opacity"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menu tùy chỉnh giao diện"
+    >
+      <div
+        id="header-floating-menu"
+        class="fixed top-14 sm:top-16 right-3 sm:right-6 w-[310px] sm:w-[360px] max-h-[86vh] overflow-y-auto rounded-3xl bg-[#FFF9FC]/95 dark:bg-[#241222]/95 border-2 border-[#FF8FBA]/80 dark:border-[#FF8FBA]/45 shadow-2xl p-4 space-y-3.5 dreamy-enter"
+      >
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-[#FF8FBA]/25">
+          <div class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-[#EC4899] dark:text-[#FF8FBA] twinkle-star" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z" />
+            </svg>
+            <span class="font-display text-sm font-bold text-slate-800 dark:text-white">Menu Tiện Ích</span>
+          </div>
+          <button
+            type="button"
+            onclick="closeHeaderMenu()"
+            aria-label="Đóng menu"
+            class="w-7 h-7 rounded-full bg-[#FDF2F8] dark:bg-darkCard border border-[#FF8FBA]/50 flex items-center justify-center text-xs font-bold text-[#EC4899] dark:text-[#FF8FBA] hover:bg-[#EC4899] hover:text-white transition-colors"
+          >
+            &#10005;
+          </button>
+        </div>
+
+        <!-- Thông tin nhanh tài khoản khi đã đăng nhập -->
+        <div
+          id="menu-account-summary"
+          class="hidden flex items-center justify-between gap-2.5 p-2.5 rounded-2xl bg-[#FDF2F8] dark:bg-darkCard border border-[#FF8FBA]/45"
+        >
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img
+              id="menu-user-avatar"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23FF8FBA'/%3E%3C/svg%3E"
+              alt="Ảnh đại diện tài khoản"
+              referrerpolicy="no-referrer"
+              class="w-9 h-9 rounded-full object-cover border border-[#EC4899]/60 shrink-0 bg-white"
+            />
+            <div class="min-w-0">
+              <p id="menu-user-name" class="text-xs font-bold text-slate-800 dark:text-white truncate">Khách mộng mơ</p>
+              <p id="menu-user-email" class="text-[10px] text-slate-500 dark:text-pink-200/75 truncate">user@example.com</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="logoutAccount()"
+            class="px-2.5 py-1 rounded-xl text-[10.5px] font-bold text-rose-600 dark:text-rose-300 bg-white dark:bg-darkSurface border border-rose-300 dark:border-rose-500/40 hover:bg-rose-500 hover:text-white transition-colors shrink-0"
+          >
+            Đăng xuất
+          </button>
+        </div>
+
+        <!-- 7 nút tác vụ đặt trong 7 khung hình tròn kích thước bằng nhau, nhỏ gọn & cân đối -->
+        <div class="flex flex-wrap items-start justify-center gap-x-2.5 gap-y-3">
+          <!-- Nút tròn 1: Bật/Tắt Dark Mode -->
+          <div class="w-[64px] sm:w-[72px] flex flex-col items-center gap-1">
+            <button
+              type="button"
+              id="theme-toggle-btn"
+              onclick="toggleTheme()"
+              aria-label="Chuyển chế độ Sáng / Tối"
+              title="Bật / Tắt Dark Mode"
+              class="w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center border-2 border-[#FF8FBA]/80 dark:border-[#FF8FBA]/55 bg-[#FDF2F8] dark:bg-darkCard text-[#EC4899] dark:text-[#FF8FBA] hover:scale-105 hover:border-[#EC4899] shadow-sm transition-all"
+            >
+              <svg class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3a1 1 0 011 1v1a1 1 0 11-2 0V4a1 1 0 011-1zm0 15a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm9-7a1 1 0 010 2h-1a1 1 0 110-2h1zM5 12a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zm13.364 5.95a1 1 0 01-1.414 0l-.707-.707a1 1 0 111.414-1.414l.707.707a1 1 0 010 1.414zM7.757 7.343a1 1 0 01-1.414 0l-.707-.707A1 1 0 017.05 5.222l.707.707a1 1 0 010 1.414zm10.607-2.121a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM7.757 16.657a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+              <svg class="w-5 h-5 block dark:hidden" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+              </svg>
+            </button>
+            <span id="menu-darkmode-label" class="text-[10.5px] font-bold text-slate-700 dark:text-pink-100 text-center leading-tight whitespace-nowrap">Chế độ Tối</span>
+          </div>
+
+          <!-- Nút tròn 2: Bật/Tắt Hiệu ứng hạt rơi -->
+          <div class="w-[64px] sm:w-[72px] flex flex-col items-center gap-1">
+            <button
+              type="button"
+              id="visitor-weather-toggle-btn"
+              onclick="toggleVisitorWeather()"
+              aria-label="Bật / Tắt hiệu ứng hạt rơi trang trí"
+              title="Bật / Tắt hiệu ứng hạt rơi"
+              class="w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center border-2 border-[#FF8FBA]/80 dark:border-[#FF8FBA]/55 bg-[#FDF2F8] dark:bg-darkCard text-[#EC4899] dark:text-[#FF8FBA] hover:scale-105 hover:border-[#EC4899] shadow-sm transition-all"
+            >
+              <svg id="weather-icon-on" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2L14.2 8.2L20.5 10.5L14.2 12.8L12 19L9.8 12.8L3.5 10.5L9.8 8.2L12 2ZM19 15L20 17.5L22.5 18.5L20 19.5L19 22L18 19.5L15.5 18.5L18 17.5L19 15ZM5.5 3.5L6.2 5.3L8 6L6.2 6.7L5.5 8.5L4.8 6.7L3 6L4.8 5.3L5.5 3.5Z" />
+              </svg>
+              <svg id="weather-icon-off" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M12 3l1.8 4.8L18.5 9.6l-3.4 1.3M9.8 14.2L12 20l1.4-3.7" />
+              </svg>
+            </button>
+            <span id="menu-weather-label" class="text-[10.5px] font-bold text-slate-700 dark:text-pink-100 text-center leading-tight whitespace-nowrap">Hạt rơi: Bật</span>
+          </div>
+
+          <!-- Nút tròn 3: Chọn Theme (màu giao diện) -->
+          <div class="w-[64px] sm:w-[72px] flex flex-col items-center gap-1">
+            <button
+              type="button"
+              id="theme-picker-toggle-btn"
+              onclick="toggleThemePickerPanel()"
+              aria-expanded="false"
+              aria-label="Chọn màu giao diện Theme"
+              title="Chọn Theme màu giao diện"
+              class="w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center border-2 border-[#FF8FBA]/80 dark:border-[#FF8FBA]/55 bg-[#FDF2F8] dark:bg-darkCard text-[#EC4899] dark:text-[#FF8FBA] hover:scale-105 hover:border-[#EC4899] shadow-sm transition-all"
+            >
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+              </svg>
+            </button>
+            <span id="menu-theme-label" class="text-[10.5px] font-bold text-slate-700 dark:text-pink-100 text-center leading-tight whitespace-nowrap">Chọn Theme</span>
+          </div>
+
+          <!-- Nút tròn 4: Tài khoản người xem (Account) -->
+          <div class="w-[64px] sm:w-[72px] flex flex-col items-center gap-1">
+            <button
+              type="button"
+              id="menu-account-btn"
+              onclick="openAccountModal()"
+              aria-label="Tài khoản người xem"
+              title="Đăng nhập / Tài khoản cá nhân"
+              class="w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden flex items-center justify-center border-2 border-[#FF8FBA]/80 dark:border-[#FF8FBA]/55 bg-[#FDF2F8] dark:bg-darkCard text-[#EC4899] dark:text-[#FF8FBA] hover:scale-105 hover:border-[#EC4899] shadow-sm transition-all relative"
+            >
+              <svg id="menu-account-icon-guest" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+              <img
+                id="menu-account-btn-avatar"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23FF8FBA'/%3E%3C/svg%3E"
+                alt="Avatar người dùng"
+                referrerpolicy="no-referrer"
+                class="hidden w-full h-full object-cover"
+              />
+            </button>
+            <span id="menu-account-label" class="text-[10.5px] font-bold text-slate-700 dark:text-pink-100 text-center leading-tight truncate max-w-full">Đăng nhập</span>
+          </div>
+
+          <!-- Nút tròn 5: Tủ Game Yêu Thích (Favorites Drawer) -->
+          <div class="w-[64px] sm:w-[72px] flex flex-col items-center gap-1">
+            <button
+              type="button"
+              id="menu-favorites-drawer-btn"
+              onclick="openFavoritesDrawer()"
+              aria-label="Mở Tủ Game Yêu Thích"
+              title="Tủ Game Yêu Thích (Cần đăng nhập)"
+              class="w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center border-2 border-[#FF8FBA]/80 dark:border-[#FF8FBA]/55 bg-[#FDF2F8] dark:bg-darkCard text-[#EC4899] dark:text-[#FF8FBA] hover:scale-105 hover:border-[#EC4899] shadow-sm transition-all relative"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+              <span
+                id="menu-fav-badge"
+                class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#EC4899] text-white border border-white text-[9.5px] font-extrabold flex items-center justify-center tabular-nums shadow"
+              >0</span>
+            </button>
+            <span class="text-[10.5px] font-bold text-slate-700 dark:text-pink-100 text-center leading-tight whitespace-nowrap">Tủ Game</span>
+          </div>
+
+          <!-- Nút tròn 6: Bật/Tắt khung trình phát nhạc bên ngoài -->
+          <div class="w-[64px] sm:w-[72px] flex flex-col items-center gap-1">
+            <button
+              type="button"
+              id="menu-music-visibility-btn"
+              onclick="toggleMusicDockVisibility()"
+              aria-label="Hiện hoặc ẩn khung trình phát nhạc đĩa than"
+              title="Hiện / Ẩn trình phát nhạc"
+              class="w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center border-2 border-[#FF8FBA]/80 dark:border-[#FF8FBA]/55 bg-[#FDF2F8] dark:bg-darkCard text-[#EC4899] dark:text-[#FF8FBA] hover:scale-105 hover:border-[#EC4899] shadow-sm transition-all"
+            >
+              <svg id="music-dock-icon-on" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z" />
+              </svg>
+              <svg id="music-dock-icon-off" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 18V5l12-2v13M3 3l18 18" />
+                <circle cx="6" cy="18" r="3" />
+              </svg>
+            </button>
+            <span id="menu-music-label" class="text-[10.5px] font-bold text-slate-700 dark:text-pink-100 text-center leading-tight whitespace-nowrap">Nhạc: Hiện</span>
+          </div>
+
+          <!-- Nút tròn 7: Đổi con trỏ chuột (Custom Cursor) -->
+          <div class="w-[64px] sm:w-[72px] flex flex-col items-center gap-1">
+            <button
+              type="button"
+              id="menu-cursor-toggle-btn"
+              onclick="toggleCursorPickerPanel()"
+              aria-expanded="false"
+              aria-label="Đổi kiểu con trỏ chuột"
+              title="Đổi con trỏ chuột (Máy tính)"
+              class="w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center border-2 border-[#FF8FBA]/80 dark:border-[#FF8FBA]/55 bg-[#FDF2F8] dark:bg-darkCard text-[#EC4899] dark:text-[#FF8FBA] hover:scale-105 hover:border-[#EC4899] shadow-sm transition-all"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 01.35-.15h6.87a.5.5 0 00.35-.85L6.35 2.86a.5.5 0 00-.85.35z" />
+              </svg>
+            </button>
+            <span id="menu-cursor-label" class="text-[10.5px] font-bold text-slate-700 dark:text-pink-100 text-center leading-tight whitespace-nowrap">Con trỏ</span>
+          </div>
+        </div>
+
+        <!-- Bảng chọn màu Theme giao diện -->
+        <div id="theme-swatch-panel" class="hidden pt-3 border-t border-[#FF8FBA]/25 space-y-2 dreamy-enter">
+          <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 dark:text-pink-200">
+            <span>Màu giao diện</span>
+            <span id="active-theme-name" class="text-[#EC4899] dark:text-[#FF8FBA]">Hồng Anh Đào</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              data-theme-choice="pink"
+              onclick="setColorTheme('pink')"
+              title="Hồng Anh Đào"
+              aria-label="Theme Hồng Anh Đào"
+              class="theme-swatch-btn w-9 h-9 rounded-full border-2 border-white shadow-md transition-transform hover:scale-110 flex items-center justify-center text-white text-xs font-bold"
+              style="background: linear-gradient(135deg, #FF8FBA, #EC4899);"
+            ></button>
+            <button
+              type="button"
+              data-theme-choice="lavender"
+              onclick="setColorTheme('lavender')"
+              title="Tím Lavender"
+              aria-label="Theme Tím Lavender"
+              class="theme-swatch-btn w-9 h-9 rounded-full border-2 border-white shadow-md transition-transform hover:scale-110 flex items-center justify-center text-white text-xs font-bold"
+              style="background: linear-gradient(135deg, #C084FC, #9333EA);"
+            ></button>
+            <button
+              type="button"
+              data-theme-choice="sky"
+              onclick="setColorTheme('sky')"
+              title="Xanh Bầu Trời"
+              aria-label="Theme Xanh Bầu Trời"
+              class="theme-swatch-btn w-9 h-9 rounded-full border-2 border-white shadow-md transition-transform hover:scale-110 flex items-center justify-center text-white text-xs font-bold"
+              style="background: linear-gradient(135deg, #7DD3FC, #0284C7);"
+            ></button>
+            <button
+              type="button"
+              data-theme-choice="mint"
+              onclick="setColorTheme('mint')"
+              title="Xanh Bạc Hà"
+              aria-label="Theme Xanh Bạc Hà"
+              class="theme-swatch-btn w-9 h-9 rounded-full border-2 border-white shadow-md transition-transform hover:scale-110 flex items-center justify-center text-white text-xs font-bold"
+              style="background: linear-gradient(135deg, #6EE7B7, #059669);"
+            ></button>
+            <button
+              type="button"
+              data-theme-choice="peach"
+              onclick="setColorTheme('peach')"
+              title="Cam Đào Ngọt"
+              aria-label="Theme Cam Đào Ngọt"
+              class="theme-swatch-btn w-9 h-9 rounded-full border-2 border-white shadow-md transition-transform hover:scale-110 flex items-center justify-center text-white text-xs font-bold"
+              style="background: linear-gradient(135deg, #FDBA74, #EA580C);"
+            ></button>
+          </div>
+        </div>
+
+        <!-- Bảng chọn 6 con trỏ chuột dễ thương (Dành cho máy tính) -->
+        <div id="cursor-picker-panel" class="hidden pt-3 border-t border-[#FF8FBA]/25 space-y-2 dreamy-enter">
+          <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 dark:text-pink-200">
+            <span>Con trỏ chuột (PC)</span>
+            <span id="active-cursor-name" class="text-[#EC4899] dark:text-[#FF8FBA]">Trái tim &amp; sao</span>
+          </div>
+          <div id="cursor-options-grid" class="grid grid-cols-2 gap-1.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- =========================================================
          MAIN WORKSPACE CONTAINER
@@ -1020,7 +1400,7 @@
               Danh Sách Game Yêu Thích (Wishlist)
             </h2>
             <p class="text-sm text-slate-600 dark:text-pink-100/80 mt-1">
-              Lưu trữ riêng tư ngay trên trình duyệt cá nhân của bạn (LocalStorage).
+              Đăng nhập tài khoản để lưu trữ và đồng bộ các tựa game yêu thích của riêng bạn.
             </p>
           </div>
           <button type="button" onclick="switchView('explore')" class="px-4 py-2 rounded-xl text-sm font-bold bg-white dark:bg-darkCard border border-[#FF8FBA] hover:border-[#EC4899] text-[#EC4899] dark:text-[#FF8FBA] transition-colors self-start">
@@ -1033,9 +1413,14 @@
         </div>
 
         <div id="favorites-empty" class="hidden rounded-3xl bg-[#FFF9FC] dark:bg-darkSurface border-2 border-[#FF8FBA]/55 dark:border-[#FF8FBA]/35 p-12 text-center space-y-3 shadow-md">
-          <p class="font-display text-xl font-bold text-slate-800 dark:text-white">Danh sách yêu thích đang trống</p>
-          <p class="text-sm text-slate-500 dark:text-pink-200/80">Hãy bấm vào trái tim ở thẻ game hoặc trong bài review để lưu tựa game bạn yêu thích nhé.</p>
-          <button type="button" onclick="switchView('explore')" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#FF8FBA] to-[#EC4899]">
+          <p id="favorites-empty-title" class="font-display text-xl font-bold text-slate-800 dark:text-white">Danh sách yêu thích đang trống</p>
+          <p id="favorites-empty-desc" class="text-sm text-slate-500 dark:text-pink-200/80">Hãy bấm vào trái tim ở thẻ game hoặc trong bài review để lưu tựa game bạn yêu thích nhé.</p>
+          <button
+            type="button"
+            id="favorites-empty-btn"
+            onclick="switchView('explore')"
+            class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#FF8FBA] to-[#EC4899]"
+          >
             Khám phá game ngay
           </button>
         </div>
@@ -1219,12 +1604,17 @@
          MINI MUSIC PLAYER ĐĨA THAN HỒNG PASTEL (CỐ ĐỊNH GÓC DƯỚI BÊN TRÁI)
          Hỗ trợ OST mặc định + Spotify + YouTube + Google Drive
          ========================================================= -->
-    <div id="music-player-dock" class="fixed bottom-3 left-3 sm:bottom-5 sm:left-5 z-40 w-[215px] sm:w-[248px]">
+    <div id="music-player-dock" class="fixed bottom-3 left-3 sm:bottom-5 sm:left-5 z-[49] w-[215px] sm:w-[248px] pointer-events-auto">
       <!-- Ngăn kéo danh sách phát + thêm link nhạc -->
-      <div id="music-drawer" class="hidden mb-2 rounded-2xl bg-[#FFF9FC] dark:bg-[#241222] border-2 border-[#FF8FBA]/70 dark:border-[#FF8FBA]/40 shadow-2xl p-2.5 space-y-1.5 dreamy-enter">
+      <div id="music-drawer" class="hidden relative z-10 mb-2 rounded-2xl bg-[#FFF9FC] dark:bg-[#241222] border-2 border-[#FF8FBA]/70 dark:border-[#FF8FBA]/40 shadow-2xl p-2.5 space-y-1.5 dreamy-enter overflow-hidden">
         <div class="flex items-center justify-between gap-2">
           <span class="text-[10.5px] font-extrabold text-slate-800 dark:text-white truncate">Danh Sách Nhạc Nền</span>
-          <button type="button" onclick="toggleAddTrackBox()" class="text-[10.5px] font-bold text-[#EC4899] hover:underline shrink-0">
+          <button
+            type="button"
+            id="music-drawer-add-btn"
+            onclick="toggleAddTrackBox()"
+            class="hidden text-[10.5px] font-bold text-[#EC4899] hover:underline shrink-0"
+          >
             + Dán link
           </button>
         </div>
@@ -1252,7 +1642,7 @@
         </form>
 
         <!-- Nhúng trình phát ngoài (Spotify / YouTube) -->
-        <div id="external-embed-box" class="hidden rounded-xl overflow-hidden bg-slate-900"></div>
+        <div id="external-embed-box" class="hidden relative z-10 rounded-xl overflow-hidden bg-slate-900"></div>
 
         <!-- Danh sách bài hát -->
         <div id="music-playlist-items" class="max-h-32 overflow-y-auto space-y-1 pr-1">
@@ -1261,7 +1651,7 @@
       </div>
 
       <!-- Thanh mini-player Đĩa than xoay tròn hồng pastel + nút điều khiển gọn gàng bên cạnh -->
-      <div class="flex items-center gap-1.5">
+      <div class="relative z-20 flex items-center gap-1.5 pointer-events-auto">
         <!-- Chiếc đĩa than hồng pastel + nốt nhạc bay lơ lửng khi phát -->
         <div class="relative w-11 h-11 shrink-0">
           <!-- Các nốt nhạc nhỏ màu hồng/tím bay lơ lửng khi nhạc đang phát -->
@@ -1324,7 +1714,14 @@
             </div>
 
             <div class="flex items-center gap-0.5">
-              <button type="button" onclick="openAddMusicQuick()" aria-label="Thêm link nhạc" title="Thêm link nhạc" class="w-5 h-5 rounded-md hover:bg-pink-100 dark:hover:bg-pink-950/60 flex items-center justify-center text-[#EC4899] dark:text-[#FF8FBA]">
+              <button
+                type="button"
+                id="music-quick-add-btn"
+                onclick="openAddMusicQuick()"
+                aria-label="Thêm link nhạc (Admin)"
+                title="Thêm link nhạc"
+                class="hidden w-5 h-5 rounded-md hover:bg-pink-100 dark:hover:bg-pink-950/60 flex items-center justify-center text-[#EC4899] dark:text-[#FF8FBA]"
+              >
                 <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                 </svg>
@@ -1438,7 +1835,7 @@
     <!-- =========================================================
          MODAL: THÔNG BÁO TỪ ADMIN (DANH SÁCH TIÊU ĐỀ -> CHI TIẾT)
          ========================================================= -->
-    <div id="announcements-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/60 p-4 flex items-center justify-center">
+    <div id="announcements-modal" class="hidden fixed inset-0 z-[60] overflow-y-auto bg-slate-950/60 p-4 flex items-center justify-center">
       <div class="relative w-full max-w-2xl rounded-3xl bg-[#FFF9FC] dark:bg-[#241222] border-2 border-[#FF8FBA] dark:border-[#FF8FBA]/45 shadow-2xl p-6 sm:p-8 dreamy-enter">
         <div class="flex items-center justify-between gap-4 pb-4 border-b border-[#FF8FBA]/30">
           <h3 class="font-display text-2xl font-bold text-slate-900 dark:text-white">Thông Báo Từ Admin</h3>
@@ -1453,7 +1850,7 @@
     <!-- =========================================================
          MODAL: XÁC MINH MẬT KHẨU ADMIN (MẬT KHẨU: 27122007)
          ========================================================= -->
-    <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 p-4 flex items-center justify-center">
+    <div id="admin-login-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/65 p-4 flex items-center justify-center">
       <form onsubmit="submitAdminLogin(event)" class="w-full max-w-md rounded-3xl bg-[#FFF9FC] dark:bg-[#241222] border-2 border-[#FF8FBA] dark:border-[#FF8FBA]/45 shadow-2xl p-6 sm:p-8 space-y-5 dreamy-enter">
         <div class="flex items-center justify-between">
           <h3 class="font-display text-2xl font-bold text-slate-900 dark:text-white">Mở Khóa Quản Trị</h3>
@@ -1483,7 +1880,7 @@
     <!-- =========================================================
          MODAL: BẢNG QUẢN TRỊ ADMIN ĐẦY ĐỦ
          ========================================================= -->
-    <div id="admin-panel-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 p-3 sm:p-6 flex items-start justify-center">
+    <div id="admin-panel-modal" class="hidden fixed inset-0 z-[60] overflow-y-auto bg-slate-950/70 p-3 sm:p-6 flex items-start justify-center">
       <div class="w-full max-w-6xl my-4 rounded-3xl bg-[#FFF9FC] dark:bg-[#221020] border-2 border-[#FF8FBA] dark:border-[#FF8FBA]/45 shadow-2xl overflow-hidden dreamy-enter">
         <!-- Header Admin -->
         <div class="px-6 py-4 border-b border-[#FF8FBA]/30 flex flex-wrap items-center justify-between gap-4 bg-[#FDF2F8] dark:bg-darkSurface">
@@ -1532,9 +1929,215 @@
     </div>
 
     <!-- =========================================================
+         NGĂN KÉO TRƯỢT: TỦ GAME YÊU THÍCH (FAVORITES DRAWER)
+         ========================================================= -->
+    <div
+      id="favorites-drawer-overlay"
+      onclick="if (event.target === this) closeFavoritesDrawer();"
+      class="hidden fixed inset-0 z-[75] header-menu-backdrop bg-slate-950/45 flex justify-end"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Tủ Game Yêu Thích"
+    >
+      <aside
+        id="favorites-drawer"
+        class="drawer-slide-right w-full max-w-sm h-full bg-[#FFF9FC] dark:bg-[#221020] border-l-2 border-[#FF8FBA]/70 dark:border-[#FF8FBA]/40 shadow-2xl flex flex-col"
+      >
+        <div class="px-5 py-4 border-b border-[#FF8FBA]/30 flex items-center justify-between gap-3 bg-[#FDF2F8] dark:bg-darkSurface">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-8 h-8 rounded-full bg-gradient-to-br from-[#FF8FBA] to-[#EC4899] text-white flex items-center justify-center shadow-sm shrink-0">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <h3 class="font-display text-base font-bold text-slate-900 dark:text-white truncate">Tủ Game Yêu Thích</h3>
+              <p id="favorites-drawer-subtitle" class="text-[11px] text-[#EC4899] dark:text-[#FF8FBA] font-semibold truncate">0 tựa game đã lưu</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="closeFavoritesDrawer()"
+            aria-label="Đóng Tủ Game Yêu Thích"
+            class="w-8 h-8 rounded-full bg-white dark:bg-darkCard border border-[#FF8FBA]/50 flex items-center justify-center text-xs font-bold text-[#EC4899] dark:text-[#FF8FBA] hover:bg-[#EC4899] hover:text-white transition-colors shrink-0"
+          >
+            &#10005;
+          </button>
+        </div>
+
+        <div id="favorites-drawer-list" class="flex-1 overflow-y-auto p-4 space-y-3">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="px-5 py-3.5 border-t border-[#FF8FBA]/25 bg-[#FDF2F8]/80 dark:bg-darkSurface flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onclick="closeFavoritesDrawer(); switchView('favorites');"
+            class="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#FF8FBA] to-[#EC4899] hover:opacity-95 shadow-sm transition-all"
+          >
+            Xem toàn bộ danh sách yêu thích
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- =========================================================
+         MODAL: TÀI KHOẢN NGƯỜI XEM (FIREBASE AUTH / LOCAL DEMO)
+         ========================================================= -->
+    <div
+      id="account-auth-modal"
+      onclick="if (event.target === this) closeAccountModal();"
+      class="hidden fixed inset-0 z-[80] header-menu-backdrop bg-slate-950/60 p-4 flex items-center justify-center"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Tài khoản người xem"
+    >
+      <div class="w-full max-w-md rounded-3xl bg-[#FFF9FC] dark:bg-[#241222] border-2 border-[#FF8FBA] dark:border-[#FF8FBA]/45 shadow-2xl p-6 sm:p-7 space-y-5 dreamy-enter">
+        <div class="flex items-center justify-between gap-3">
+          <h3 id="account-modal-title" class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Tài Khoản Người Xem</h3>
+          <button
+            type="button"
+            onclick="closeAccountModal()"
+            aria-label="Đóng hộp thoại tài khoản"
+            class="w-8 h-8 rounded-full bg-[#FDF2F8] dark:bg-darkCard border border-[#FF8FBA]/45 flex items-center justify-center text-xs font-bold text-[#EC4899] dark:text-[#FF8FBA] hover:bg-[#EC4899] hover:text-white transition-colors"
+          >
+            &#10005;
+          </button>
+        </div>
+
+        <!-- Khung khi chưa đăng nhập: Tabs Đăng nhập / Đăng ký + Google Sign-In -->
+        <div id="account-guest-view" class="space-y-4">
+          <p class="text-xs text-slate-600 dark:text-pink-200/85 leading-relaxed">
+            Đăng nhập để lưu giữ danh sách game yêu thích vào tài khoản cá nhân và mở Tủ Game Yêu Thích mọi lúc.
+          </p>
+
+          <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-[#FDF2F8] dark:bg-darkCard border border-[#FF8FBA]/40">
+            <button
+              type="button"
+              id="auth-tab-login"
+              onclick="switchAuthTab('login')"
+              class="py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#FF8FBA] to-[#EC4899] text-white shadow-sm transition-all"
+            >
+              Đăng nhập
+            </button>
+            <button
+              type="button"
+              id="auth-tab-register"
+              onclick="switchAuthTab('register')"
+              class="py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-pink-200 transition-all"
+            >
+              Đăng ký
+            </button>
+          </div>
+
+          <form onsubmit="submitEmailAuth(event)" class="space-y-3">
+            <div id="auth-name-field" class="hidden">
+              <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-pink-100">Tên hiển thị</label>
+              <input
+                id="auth-name-input"
+                type="text"
+                maxlength="40"
+                placeholder="Ví dụ: Mèo Hồng Mộng Mơ"
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-darkCard border border-[#FF8FBA]/65 focus:outline-none focus:ring-2 focus:ring-[#EC4899]"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-pink-100">Email</label>
+              <input
+                id="auth-email-input"
+                type="email"
+                required
+                placeholder="ban@example.com"
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-darkCard border border-[#FF8FBA]/65 focus:outline-none focus:ring-2 focus:ring-[#EC4899]"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1 text-slate-700 dark:text-pink-100">Mật khẩu</label>
+              <input
+                id="auth-password-input"
+                type="password"
+                required
+                minlength="6"
+                placeholder="Tối thiểu 6 ký tự..."
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-darkCard border border-[#FF8FBA]/65 focus:outline-none focus:ring-2 focus:ring-[#EC4899]"
+              />
+            </div>
+
+            <p id="auth-error-msg" class="hidden text-xs text-rose-500 font-semibold"></p>
+
+            <button
+              type="submit"
+              id="auth-submit-btn"
+              class="w-full py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#FF8FBA] to-[#EC4899] hover:opacity-95 shadow-md transition-all"
+            >
+              Đăng nhập ngay
+            </button>
+          </form>
+
+          <div class="relative flex items-center justify-center">
+            <span class="w-full border-t border-[#FF8FBA]/30"></span>
+            <span class="px-2.5 text-[11px] font-bold text-slate-400 dark:text-pink-200/70 bg-[#FFF9FC] dark:bg-[#241222] shrink-0">hoặc</span>
+            <span class="w-full border-t border-[#FF8FBA]/30"></span>
+          </div>
+
+          <button
+            type="button"
+            onclick="loginWithGoogle()"
+            class="w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-white dark:bg-darkCard border-2 border-[#FF8FBA]/60 hover:border-[#EC4899] text-slate-700 dark:text-white flex items-center justify-center gap-2.5 shadow-sm transition-all"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.2-1.4 3.6-5.4 3.6-3.2 0-5.9-2.7-5.9-6s2.7-6 5.9-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.1 14.6 2.2 12 2.2 6.6 2.2 2.2 6.6 2.2 12s4.4 9.8 9.8 9.8c5.7 0 9.4-4 9.4-9.6 0-.6-.1-1.1-.2-1.6H12z" />
+              <path fill="#34A853" d="M3.3 7.5l3.2 2.3C7.4 7.8 9.5 6.3 12 6.3c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.1 14.6 2.2 12 2.2 8.2 2.2 4.9 4.4 3.3 7.5z" />
+              <path fill="#FBBC05" d="M12 21.8c2.6 0 4.8-.9 6.4-2.4l-3-2.5c-.8.6-1.9 1-3.4 1-2.6 0-4.8-1.7-5.6-4.1l-3.2 2.5c1.6 3.2 4.9 5.5 8.8 5.5z" />
+              <path fill="#4285F4" d="M21.4 12.2c0-.6-.1-1.1-.2-1.6H12v3.9h5.4c-.3 1.3-1.1 2.4-2.2 3.1l3 2.5c1.8-1.6 3.2-4.1 3.2-7.9z" />
+            </svg>
+            <span>Đăng nhập bằng Google</span>
+          </button>
+        </div>
+
+        <!-- Khung khi đã đăng nhập: Hiển thị hồ sơ & nút Đăng xuất -->
+        <div id="account-logged-in-view" class="hidden space-y-4">
+          <div class="p-4 rounded-2xl bg-[#FDF2F8] dark:bg-darkCard border border-[#FF8FBA]/50 flex items-center gap-3.5">
+            <img
+              id="account-modal-avatar"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23FF8FBA'/%3E%3C/svg%3E"
+              alt="Avatar tài khoản"
+              referrerpolicy="no-referrer"
+              class="w-14 h-14 rounded-full object-cover border-2 border-[#EC4899]/70 shrink-0 bg-white"
+            />
+            <div class="min-w-0 flex-1">
+              <p id="account-modal-name" class="font-display text-base font-bold text-slate-900 dark:text-white truncate">Người xem</p>
+              <p id="account-modal-email" class="text-xs text-slate-500 dark:text-pink-200/80 truncate">email@example.com</p>
+              <span id="account-modal-provider" class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FF8FBA]/25 text-[#EC4899] dark:text-[#FF8FBA]">Đã xác thực</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onclick="closeAccountModal(); openFavoritesDrawer();"
+              class="py-2.5 px-3 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#FF8FBA] to-[#EC4899] hover:opacity-95 shadow-sm transition-all"
+            >
+              Mở Tủ Game (<span id="account-modal-fav-count">0</span>)
+            </button>
+            <button
+              type="button"
+              onclick="logoutAccount()"
+              class="py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-rose-300 dark:border-rose-500/45 text-rose-600 dark:text-rose-300 hover:bg-rose-500 hover:text-white transition-colors"
+            >
+              Đăng xuất
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
          TOAST NOTIFICATION
          ========================================================= -->
-    <div id="toast-container" class="fixed top-20 right-4 z-[60] space-y-2 pointer-events-none"></div>
+    <div id="toast-container" class="fixed top-20 right-4 z-[90] space-y-2 pointer-events-none"></div>
 
     <!-- =========================================================
          JAVASCRIPT CORE
@@ -1552,13 +2155,14 @@
        *         (Khi chưa dán API Key thật, trang web tự động chạy mượt ở chế độ Local Demo Sync!)
        ***************************************************************************/
       const FIREBASE_CONFIG = {
-        apiKey: 'YOUR_API_KEY_HERE', // <-- DÁN API KEY CỦA BẠN VÀO ĐÂY
-        authDomain: 'YOUR_PROJECT_ID.firebaseapp.com', // <-- DÁN AUTH DOMAIN
-        databaseURL: 'https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com', // <-- DÁN REALTIME DATABASE URL
-        projectId: 'YOUR_PROJECT_ID', // <-- DÁN PROJECT ID
-        storageBucket: 'YOUR_PROJECT_ID.appspot.com', // <-- DÁN STORAGE BUCKET
-        messagingSenderId: 'YOUR_MESSAGING_SENDER_ID', // <-- DÁN MESSAGING SENDER ID
-        appId: 'YOUR_APP_ID', // <-- DÁN APP ID
+        apiKey: 'AIzaSyCvQFz72mt3k9jPaBpLNVXll0yAzJEfa98',
+        authDomain: 'iihsverse.firebaseapp.com',
+        databaseURL: 'https://iihsverse-default-rtdb.firebaseio.com/',
+        projectId: 'iihsverse',
+        storageBucket: 'iihsverse.firebasestorage.app',
+        messagingSenderId: '256136165422',
+        appId: '1:256136165422:web:275505169bd4f88a41c7bf',
+        measurementId: 'G-KDNS6QPTPR',
       };
 
       // Mật khẩu Admin cố định theo yêu cầu
@@ -1946,17 +2550,19 @@
         return token;
       }
 
-      function loadLocalFavorites() {
+      function loadUserFavorites(uid) {
+        if (!uid) return [];
         try {
-          const parsed = JSON.parse(localStorage.getItem('iihs_favorites') || '[]');
+          const parsed = JSON.parse(localStorage.getItem(`iihs_favorites_${uid}`) || '[]');
           return Array.isArray(parsed) ? parsed : [];
         } catch (_) {
           return [];
         }
       }
 
-      function saveLocalFavorites(list) {
-        localStorage.setItem('iihs_favorites', JSON.stringify(list));
+      function saveUserFavorites(uid, list) {
+        if (!uid) return;
+        localStorage.setItem(`iihs_favorites_${uid}`, JSON.stringify(list));
       }
 
       const WEATHER_EFFECT_OPTIONS = [
@@ -1987,8 +2593,12 @@
       // =========================================================================
       const state = {
         useFirebase: false,
+        useFirebaseAuth: false,
+        analytics: null,
         db: null,
         browserToken: getOrCreateBrowserToken(),
+        currentUser: null,
+        authTab: 'login',
         currentView: 'explore',
         previousView: 'explore',
         isZenReadingMode: false,
@@ -1999,13 +2609,14 @@
         isAdminLoggedIn: false,
         activeAdminTab: 'games',
         editingGameId: null,
+        editingMusicId: null,
         editingAnnId: null,
         editingTopicId: null,
         editingProfileParaIdx: null,
         activeGameId: null,
         activeTopicId: null,
         unlockedPrivateGames: JSON.parse(localStorage.getItem('iihs_unlocked_games') || '{}'),
-        favorites: loadLocalFavorites(),
+        favorites: [],
         games: [],
         tags: [],
         music: [],
@@ -2019,14 +2630,22 @@
         },
         weatherEffect: 'sakura',
         visitorWeatherEnabled: localStorage.getItem('iihs_visitor_weather_enabled') !== 'false',
+        isMusicDockVisible: localStorage.getItem('iihs_music_dock_visible') !== 'false',
+        customCursor: localStorage.getItem('iihs_custom_cursor') || 'default',
         stats: { visits: 1 },
         lightbox: { open: false, title: '', images: [], index: 0 },
-        // Music state
+        // Music & YouTube IFrame Player API state
         currentTrackIndex: 0,
         isPlaying: false,
         hasAutoStarted: false,
         synthInterval: null,
         audioCtx: null,
+        ytPlayer: null,
+        ytApiLoading: false,
+        ytReady: false,
+        ytShouldPlay: false,
+        ytPendingVideoId: '',
+        ytActiveVideoId: '',
       };
 
       const STORAGE_KEY = 'iihs_verse_db_v1';
@@ -2106,14 +2725,18 @@
 
       function parseMusicSource(url) {
         const clean = sanitizeUrl(url);
-        if (!clean) return { kind: 'unknown', embedUrl: '', directUrl: '' };
+        if (!clean) return { kind: 'unknown', embedUrl: '', directUrl: '', videoId: '' };
 
-        const ytMatch = clean.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{6,})/i);
+        const ytMatch = clean.match(
+          /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/i
+        );
         if (ytMatch) {
+          const videoId = ytMatch[1];
           return {
             kind: 'youtube',
             label: 'YouTube',
-            embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&enablejsapi=1`,
+            videoId,
+            embedUrl: `https://www.youtube.com/embed/${videoId}?autoplay=1&enablejsapi=1&playsinline=1&rel=0`,
           };
         }
 
@@ -2169,13 +2792,21 @@
       // =========================================================================
       // LỚP ĐỒNG BỘ DỮ LIỆU (FIREBASE REALTIME DB HOẶC LOCAL DEMO SYNC)
       // =========================================================================
-      function isFirebaseConfigured() {
-        return (
+      function isFirebaseAppConfigured() {
+        return Boolean(
           FIREBASE_CONFIG &&
-          FIREBASE_CONFIG.apiKey &&
-          FIREBASE_CONFIG.apiKey !== 'YOUR_API_KEY_HERE' &&
-          FIREBASE_CONFIG.databaseURL &&
-          !FIREBASE_CONFIG.databaseURL.includes('YOUR_PROJECT_ID')
+            FIREBASE_CONFIG.apiKey &&
+            FIREBASE_CONFIG.apiKey !== 'YOUR_API_KEY_HERE' &&
+            FIREBASE_CONFIG.projectId &&
+            FIREBASE_CONFIG.projectId !== 'YOUR_PROJECT_ID'
+        );
+      }
+
+      function isFirebaseConfigured() {
+        return Boolean(
+          isFirebaseAppConfigured() &&
+            FIREBASE_CONFIG.databaseURL &&
+            !FIREBASE_CONFIG.databaseURL.includes('YOUR_PROJECT_ID')
         );
       }
 
@@ -2211,9 +2842,23 @@
 
       function applySnapshotData(raw) {
         const data = raw || {};
-        state.games = data.games ? Object.values(data.games) : [];
+        state.games = data.games
+          ? Object.values(data.games).map((g) => ({
+              ...g,
+              tags: Array.isArray(g?.tags)
+                ? g.tags
+                : g?.tags && typeof g.tags === 'object'
+                ? Object.values(g.tags)
+                : [],
+            }))
+          : [];
         state.tags = Array.isArray(data.tags) ? data.tags : data.tags ? Object.values(data.tags) : [...DEFAULT_TAGS];
-        state.music = data.music ? Object.values(data.music) : [...DEFAULT_MUSIC];
+        state.music = data.music
+          ? Object.values(data.music).sort((a, b) => {
+              const diff = (Number(a?.createdAt) || 0) - (Number(b?.createdAt) || 0);
+              return diff !== 0 ? diff : String(a?.id || '').localeCompare(String(b?.id || ''));
+            })
+          : [...DEFAULT_MUSIC];
         state.announcements = data.announcements
           ? Object.values(data.announcements).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
           : [];
@@ -2252,12 +2897,23 @@
 
       async function dbWrite(path, value) {
         if (state.useFirebase && state.db) {
-          await state.db.ref(path).set(value);
-          return;
+          try {
+            await state.db.ref(path).set(value);
+            return true;
+          } catch (err) {
+            console.error('Firebase Realtime DB write error:', path, err);
+            const code = String(err?.code || err?.message || '').toUpperCase();
+            if (code.includes('PERMISSION_DENIED')) {
+              showToast('Firebase Realtime Database từ chối quyền ghi (PERMISSION_DENIED). Hãy kiểm tra Rules đọc/ghi!', 'error');
+            } else {
+              showToast('Không thể lưu dữ liệu lên Firebase. Vui lòng thử lại.', 'error');
+            }
+            return false;
+          }
         }
         const store = getLocalStore();
         const parts = path.split('/').filter(Boolean);
-        if (parts.length === 0) return;
+        if (parts.length === 0) return false;
         let curr = store;
         for (let i = 0; i < parts.length - 1; i++) {
           if (!curr[parts[i]] || typeof curr[parts[i]] !== 'object') curr[parts[i]] = {};
@@ -2269,11 +2925,16 @@
           curr[parts[parts.length - 1]] = value;
         }
         saveLocalStore(store);
+        return true;
       }
 
       async function dbIncrementClick(gameId) {
         if (state.useFirebase && state.db && firebase.database?.ServerValue?.increment) {
-          await state.db.ref(`games/${gameId}/linkClicks`).set(firebase.database.ServerValue.increment(1));
+          try {
+            await state.db.ref(`games/${gameId}/linkClicks`).set(firebase.database.ServerValue.increment(1));
+          } catch (err) {
+            console.warn('Could not increment click in Firebase:', err);
+          }
           return;
         }
         const game = state.games.find((g) => g.id === gameId);
@@ -2281,62 +2942,118 @@
         await dbWrite(`games/${gameId}/linkClicks`, (Number(game.linkClicks) || 0) + 1);
       }
 
-      async function initDatabase() {
-        if (isFirebaseConfigured() && typeof firebase !== 'undefined') {
-          try {
-            if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-            state.db = firebase.database();
-            state.useFirebase = true;
-
-            const rootRef = state.db.ref('/');
-            rootRef.once('value', async (snap) => {
-              if (!snap.exists() || !snap.val().games) {
-                await rootRef.set({
-                  games: Object.fromEntries(DEFAULT_GAMES.map((g) => [g.id, g])),
-                  tags: DEFAULT_TAGS,
-                  music: Object.fromEntries(DEFAULT_MUSIC.map((m) => [m.id, m])),
-                  announcements: Object.fromEntries(DEFAULT_ANNOUNCEMENTS.map((a) => [a.id, a])),
-                  forumTopics: Object.fromEntries(DEFAULT_TOPICS.map((t) => [t.id, t])),
-                  feedbacks: DEFAULT_FEEDBACKS,
-                  profile: {
-                    avatarUrl: DEFAULT_PROFILE.avatarUrl,
-                    statusText: DEFAULT_PROFILE.statusText,
-                    paragraphs: [...DEFAULT_PROFILE.paragraphs],
-                  },
-                  weatherEffect: 'sakura',
-                  stats: { visits: 1 },
-                });
-              } else if (firebase.database?.ServerValue?.increment) {
-                state.db.ref('stats/visits').set(firebase.database.ServerValue.increment(1));
-              }
-            });
-
-            rootRef.on('value', (snap) => {
-              applySnapshotData(snap.val() || {});
-            });
-            return;
-          } catch (err) {
-            console.warn('Firebase fallback to local demo:', err);
-          }
-        }
-
-        // Chế độ Local Demo Sync đa tab khi chưa dán Firebase Key
+      let localSyncInitialized = false;
+      function startLocalSyncMode() {
         state.useFirebase = false;
         const store = getLocalStore();
         store.stats = store.stats || { visits: 0 };
         store.stats.visits = Number(store.stats.visits || 0) + 1;
         saveLocalStore(store);
 
-        window.addEventListener('storage', (e) => {
-          if (e.key === STORAGE_KEY) applySnapshotData(getLocalStore());
-          if (e.key === 'iihs_favorites') {
-            state.favorites = loadLocalFavorites();
-            renderAllUI();
+        if (!localSyncInitialized) {
+          localSyncInitialized = true;
+          window.addEventListener('storage', (e) => {
+            if (e.key === STORAGE_KEY) applySnapshotData(getLocalStore());
+            if (state.currentUser && e.key === `iihs_favorites_${state.currentUser.uid}`) {
+              state.favorites = loadUserFavorites(state.currentUser.uid);
+              renderAllUI();
+            }
+            if (e.key === 'iihs_demo_session_v1') {
+              loadDemoAuthSession();
+            }
+          });
+          if (broadcastChannel) {
+            broadcastChannel.onmessage = () => applySnapshotData(getLocalStore());
           }
-        });
-        if (broadcastChannel) {
-          broadcastChannel.onmessage = () => applySnapshotData(getLocalStore());
         }
+      }
+
+      let firebaseRtdbRef = null;
+      let firebaseRtdbListener = null;
+      function connectRealtimeDatabase() {
+        if (!isFirebaseConfigured() || typeof firebase === 'undefined' || typeof firebase.database !== 'function') {
+          return false;
+        }
+        try {
+          state.db = firebase.database();
+          state.useFirebase = true;
+
+          const rootRef = state.db.ref('/');
+          if (firebaseRtdbRef && firebaseRtdbListener) {
+            firebaseRtdbRef.off('value', firebaseRtdbListener);
+          }
+
+          rootRef.once(
+            'value',
+            async (snap) => {
+              try {
+                if (!snap.exists() || !snap.val()?.games) {
+                  await rootRef.set({
+                    games: Object.fromEntries(DEFAULT_GAMES.map((g) => [g.id, g])),
+                    tags: DEFAULT_TAGS,
+                    music: Object.fromEntries(DEFAULT_MUSIC.map((m) => [m.id, m])),
+                    announcements: Object.fromEntries(DEFAULT_ANNOUNCEMENTS.map((a) => [a.id, a])),
+                    forumTopics: Object.fromEntries(DEFAULT_TOPICS.map((t) => [t.id, t])),
+                    feedbacks: DEFAULT_FEEDBACKS,
+                    profile: {
+                      avatarUrl: DEFAULT_PROFILE.avatarUrl,
+                      statusText: DEFAULT_PROFILE.statusText,
+                      paragraphs: [...DEFAULT_PROFILE.paragraphs],
+                    },
+                    weatherEffect: 'sakura',
+                    stats: { visits: 1 },
+                  });
+                } else if (firebase.database?.ServerValue?.increment) {
+                  await state.db.ref('stats/visits').set(firebase.database.ServerValue.increment(1));
+                }
+              } catch (seedErr) {
+                console.warn('Firebase RTDB initial seed/visit update error:', seedErr);
+              }
+            },
+            (err) => {
+              console.warn('Firebase Realtime DB read error, fallback to local sync:', err);
+              startLocalSyncMode();
+            }
+          );
+
+          firebaseRtdbRef = rootRef;
+          firebaseRtdbListener = (snap) => {
+            state.useFirebase = true;
+            applySnapshotData(snap.val() || {});
+          };
+          rootRef.on('value', firebaseRtdbListener, (err) => {
+            console.warn('Firebase Realtime DB listener error:', err);
+          });
+          return true;
+        } catch (err) {
+          console.warn('connectRealtimeDatabase failed:', err);
+          return false;
+        }
+      }
+
+      async function initDatabase() {
+        if (isFirebaseAppConfigured() && typeof firebase !== 'undefined') {
+          try {
+            const app = !firebase.apps.length ? firebase.initializeApp(FIREBASE_CONFIG) : firebase.app();
+            state.useFirebaseAuth = typeof firebase.auth === 'function';
+            try {
+              if (typeof firebase.analytics === 'function') {
+                state.analytics = firebase.analytics(app);
+              }
+            } catch (analyticsErr) {
+              console.warn('Firebase Analytics skipped:', analyticsErr);
+            }
+
+            if (connectRealtimeDatabase()) {
+              return;
+            }
+          } catch (err) {
+            console.warn('Firebase init fallback to local demo:', err);
+          }
+        }
+
+        // Chế độ Local Sync khi chưa có databaseURL Realtime Database
+        startLocalSyncMode();
       }
 
       // =========================================================================
@@ -2376,11 +3093,15 @@
 
       function renderAllUI() {
         document.getElementById('stat-total-games').textContent = state.games.length;
-        document.getElementById('nav-fav-count').textContent = state.favorites.length;
-        document.getElementById('mobile-fav-count').textContent = state.favorites.length;
+        const favCount = state.currentUser ? state.favorites.length : 0;
+        document.getElementById('nav-fav-count').textContent = favCount;
+        document.getElementById('mobile-fav-count').textContent = favCount;
 
         renderHeaderAvatar();
         renderHeaderStatus();
+        renderAccountUI();
+        updateMusicDockVisibilityUI();
+        updateCursorUI();
         updateWeatherEffectUI();
         syncAdminQuickWeatherSelect();
         renderAnnouncementsTicker();
@@ -2388,6 +3109,7 @@
         renderTagFilters();
         renderGamesGrid();
         renderFavoritesGrid();
+        renderFavoritesDrawer();
         renderForum();
         renderPlaylistUI();
 
@@ -2666,10 +3388,32 @@
       function renderFavoritesGrid() {
         const grid = document.getElementById('favorites-grid');
         const empty = document.getElementById('favorites-empty');
+        const emptyTitle = document.getElementById('favorites-empty-title');
+        const emptyDesc = document.getElementById('favorites-empty-desc');
+        const emptyBtn = document.getElementById('favorites-empty-btn');
+
+        if (!state.currentUser) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          if (emptyTitle) emptyTitle.textContent = 'Bạn chưa đăng nhập tài khoản';
+          if (emptyDesc) emptyDesc.textContent = 'Vui lòng đăng nhập tài khoản người xem để lưu và xem danh sách game yêu thích của riêng bạn nhé.';
+          if (emptyBtn) {
+            emptyBtn.textContent = 'Đăng nhập ngay';
+            emptyBtn.onclick = () => openAccountModal();
+          }
+          return;
+        }
+
         const favGames = state.games.filter((g) => state.favorites.includes(g.id));
         if (!favGames.length) {
           grid.innerHTML = '';
           empty.classList.remove('hidden');
+          if (emptyTitle) emptyTitle.textContent = 'Danh sách yêu thích đang trống';
+          if (emptyDesc) emptyDesc.textContent = 'Hãy bấm vào trái tim ở thẻ game hoặc trong bài review để lưu tựa game bạn yêu thích nhé.';
+          if (emptyBtn) {
+            emptyBtn.textContent = 'Khám phá game ngay';
+            emptyBtn.onclick = () => switchView('explore');
+          }
           return;
         }
         empty.classList.add('hidden');
@@ -3009,7 +3753,7 @@
         if (!name || !comment) return;
 
         const id = 'fb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-        await dbWrite(`feedbacks/${gameId}/${id}`, {
+        const ok = await dbWrite(`feedbacks/${gameId}/${id}`, {
           id,
           authorName: name,
           authorToken: state.browserToken,
@@ -3017,6 +3761,7 @@
           comment,
           createdAt: Date.now(),
         });
+        if (!ok) return;
         showToast('Đã gửi feedback thành công!');
       }
 
@@ -3027,21 +3772,34 @@
           showToast('Bạn chỉ có thể xóa bình luận do trình duyệt của bạn đăng.', 'error');
           return;
         }
-        await dbWrite(`feedbacks/${gameId}/${fbId}`, null);
+        if (!(await dbWrite(`feedbacks/${gameId}/${fbId}`, null))) return;
         showToast('Đã xóa bình luận.');
       }
 
-      // Yêu thích lưu trực tiếp trên LocalStorage của trình duyệt
-      function toggleFavorite(gameId) {
+      // Lưu game yêu thích gắn liền với tài khoản đã đăng nhập
+      async function toggleFavorite(gameId) {
+        if (!state.currentUser) {
+          showToast('Vui lòng đăng nhập tài khoản để lưu game yêu thích!', 'error');
+          openAccountModal();
+          return;
+        }
+        const uid = state.currentUser.uid;
         const idx = state.favorites.indexOf(gameId);
         if (idx >= 0) {
           state.favorites.splice(idx, 1);
-          showToast('Đã bỏ khỏi danh sách yêu thích');
+          showToast('Đã bỏ khỏi Tủ Game Yêu Thích');
         } else {
           state.favorites.push(gameId);
-          showToast('Đã lưu vào danh sách yêu thích trên trình duyệt');
+          showToast('Đã lưu vào Tủ Game Yêu Thích của bạn!');
         }
-        saveLocalFavorites(state.favorites);
+        saveUserFavorites(uid, state.favorites);
+        if (state.useFirebase && state.db) {
+          try {
+            await state.db.ref(`users/${uid}/favorites`).set([...state.favorites]);
+          } catch (err) {
+            console.warn('Sync user favorites error:', err);
+          }
+        }
         renderAllUI();
       }
 
@@ -3063,7 +3821,7 @@
         if (!authorName || !title || !content) return;
 
         const id = 'topic_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-        await dbWrite(`forumTopics/${id}`, {
+        const ok = await dbWrite(`forumTopics/${id}`, {
           id,
           title,
           category,
@@ -3074,6 +3832,7 @@
           createdAt: Date.now(),
           replies: {},
         });
+        if (!ok) return;
         e.target.reset();
         toggleCreateTopicForm(false);
         state.activeTopicId = id;
@@ -3092,7 +3851,7 @@
           showToast('Bạn chỉ có thể xóa topic do chính trình duyệt của mình đăng.', 'error');
           return;
         }
-        await dbWrite(`forumTopics/${topicId}`, null);
+        if (!(await dbWrite(`forumTopics/${topicId}`, null))) return;
         if (state.activeTopicId === topicId) state.activeTopicId = null;
         showToast('Đã xóa topic khỏi diễn đàn.');
       }
@@ -3103,7 +3862,7 @@
         const content = document.getElementById('reply-content-input').value.trim();
         if (!authorName || !content) return;
         const id = 'rep_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-        await dbWrite(`forumTopics/${topicId}/replies/${id}`, {
+        const ok = await dbWrite(`forumTopics/${topicId}/replies/${id}`, {
           id,
           authorName,
           authorToken: state.browserToken,
@@ -3111,6 +3870,7 @@
           content,
           createdAt: Date.now(),
         });
+        if (!ok) return;
         document.getElementById('reply-content-input').value = '';
         showToast('Đã gửi thảo luận!');
       }
@@ -3123,7 +3883,7 @@
           showToast('Bạn chỉ có thể xóa bình luận của chính mình.', 'error');
           return;
         }
-        await dbWrite(`forumTopics/${topicId}/replies/${replyId}`, null);
+        if (!(await dbWrite(`forumTopics/${topicId}/replies/${replyId}`, null))) return;
         showToast('Đã xóa phản hồi.');
       }
 
@@ -3139,8 +3899,8 @@
         const newTitle = document.getElementById('edit-topic-title').value.trim();
         const newContent = document.getElementById('edit-topic-content').value.trim();
         if (!newTitle || !newContent) return;
-        await dbWrite(`forumTopics/${topicId}/title`, newTitle);
-        await dbWrite(`forumTopics/${topicId}/content`, newContent);
+        if (!(await dbWrite(`forumTopics/${topicId}/title`, newTitle))) return;
+        if (!(await dbWrite(`forumTopics/${topicId}/content`, newContent))) return;
         showToast('Đã cập nhật bài đăng của Admin!');
       }
 
@@ -3554,11 +4314,23 @@
 
       function toggleAddTrackBox(force) {
         const form = document.getElementById('user-add-music-form');
+        if (!form) return;
+        if (!state.isAdminLoggedIn) {
+          form.classList.add('hidden');
+          if (force !== false) {
+            showToast('Chỉ Admin đã mở khóa quản trị mới có thể thêm nhạc!', 'error');
+          }
+          return;
+        }
         const show = typeof force === 'boolean' ? force : form.classList.contains('hidden');
         form.classList.toggle('hidden', !show);
       }
 
       function openAddMusicQuick() {
+        if (!state.isAdminLoggedIn) {
+          showToast('Chỉ Admin đã mở khóa quản trị mới có thể thêm nhạc!', 'error');
+          return;
+        }
         const drawer = document.getElementById('music-drawer');
         if (drawer) drawer.classList.remove('hidden');
         toggleAddTrackBox(true);
@@ -3566,25 +4338,192 @@
         if (input) input.focus();
       }
 
+      function getTrackParsed(track) {
+        if (!track) return { kind: 'unknown', label: 'OST', embedUrl: '', directUrl: '', videoId: '' };
+        if (track.type === 'synth') return { kind: 'synth', label: 'OST Mặc Định', embedUrl: '', directUrl: '', videoId: '' };
+        return parseMusicSource(track.url);
+      }
+
+      function setMusicStatusText(text) {
+        const sourceEl = document.getElementById('music-current-source');
+        if (sourceEl) sourceEl.textContent = text;
+      }
+
+      function ensureYouTubeApiLoaded() {
+        if (window.YT && typeof window.YT.Player === 'function') return;
+        if (state.ytApiLoading || document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+          state.ytApiLoading = true;
+          return;
+        }
+        state.ytApiLoading = true;
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        tag.async = true;
+        document.head.appendChild(tag);
+      }
+
+      window.onYouTubeIframeAPIReady = function () {
+        state.ytApiLoading = false;
+        if (state.ytPendingVideoId) {
+          const pendingId = state.ytPendingVideoId;
+          state.ytPendingVideoId = '';
+          mountYouTubePlayer(pendingId, state.ytShouldPlay);
+        }
+      };
+
+      function destroyYouTubePlayer() {
+        state.ytReady = false;
+        state.ytShouldPlay = false;
+        state.ytPendingVideoId = '';
+        state.ytActiveVideoId = '';
+        if (state.ytPlayer) {
+          try {
+            if (typeof state.ytPlayer.stopVideo === 'function') state.ytPlayer.stopVideo();
+            if (typeof state.ytPlayer.destroy === 'function') state.ytPlayer.destroy();
+          } catch (_) {}
+          state.ytPlayer = null;
+        }
+      }
+
+      function mountYouTubePlayer(videoId, shouldAutoPlay = true) {
+        const embedBox = document.getElementById('external-embed-box');
+        if (!embedBox || !videoId) return;
+
+        destroyYouTubePlayer();
+        embedBox.classList.remove('hidden');
+        embedBox.innerHTML = '<div id="yt-player-mount" class="w-full h-[150px]"></div>';
+
+        state.ytActiveVideoId = videoId;
+        state.ytReady = false;
+        state.ytShouldPlay = shouldAutoPlay;
+
+        if (!(window.YT && typeof window.YT.Player === 'function')) {
+          state.ytPendingVideoId = videoId;
+          setMusicStatusText('Đang kết nối YouTube...');
+          ensureYouTubeApiLoaded();
+          return;
+        }
+
+        const playerVars = {
+          autoplay: shouldAutoPlay ? 1 : 0,
+          controls: 1,
+          playsinline: 1,
+          rel: 0,
+          enablejsapi: 1,
+        };
+        if (window.location && window.location.origin && window.location.origin !== 'null') {
+          playerVars.origin = window.location.origin;
+        }
+
+        state.ytPlayer = new window.YT.Player('yt-player-mount', {
+          width: '100%',
+          height: '150',
+          videoId,
+          playerVars,
+          events: {
+            onReady: (event) => {
+              if (state.ytActiveVideoId !== videoId || (state.ytPlayer && event.target !== state.ytPlayer)) return;
+              state.ytReady = true;
+              if (state.ytShouldPlay) {
+                try {
+                  event.target.playVideo();
+                } catch (_) {}
+                setTimeout(() => {
+                  if (state.ytActiveVideoId !== videoId || event.target !== state.ytPlayer || !state.ytShouldPlay) return;
+                  try {
+                    const ytState = event.target.getPlayerState();
+                    const YTState = window.YT.PlayerState;
+                    if (ytState !== YTState.PLAYING && ytState !== YTState.BUFFERING) {
+                      state.isPlaying = false;
+                      state.ytShouldPlay = false;
+                      updatePlayIcons();
+                      setMusicStatusText('Nhấn Phát hoặc chạm video · YouTube');
+                    }
+                  } catch (_) {}
+                }, 950);
+              } else {
+                try {
+                  event.target.pauseVideo();
+                } catch (_) {}
+              }
+            },
+            onStateChange: (event) => {
+              if (state.ytActiveVideoId !== videoId || (state.ytPlayer && event.target !== state.ytPlayer)) return;
+              const YTState =
+                window.YT && window.YT.PlayerState
+                  ? window.YT.PlayerState
+                  : { UNSTARTED: -1, ENDED: 0, PLAYING: 1, PAUSED: 2, BUFFERING: 3, CUED: 5 };
+
+              if (event.data === YTState.PLAYING) {
+                state.isPlaying = true;
+                state.ytShouldPlay = true;
+                updatePlayIcons();
+                setMusicStatusText('Đang phát · YouTube');
+              } else if (event.data === YTState.PAUSED) {
+                state.isPlaying = false;
+                state.ytShouldPlay = false;
+                updatePlayIcons();
+                setMusicStatusText('Đã tạm dừng · YouTube');
+              } else if (event.data === YTState.BUFFERING) {
+                setMusicStatusText('Đang tải · YouTube');
+              } else if (event.data === YTState.ENDED) {
+                if (state.music.length > 1) {
+                  nextTrack();
+                } else {
+                  state.isPlaying = false;
+                  state.ytShouldPlay = false;
+                  updatePlayIcons();
+                  setMusicStatusText('Đã phát xong · YouTube');
+                }
+              } else if (event.data === YTState.CUED || event.data === -1) {
+                if (!state.ytShouldPlay) {
+                  state.isPlaying = false;
+                  updatePlayIcons();
+                }
+              }
+            },
+            onError: (event) => {
+              if (state.ytActiveVideoId !== videoId || (state.ytPlayer && event.target !== state.ytPlayer)) return;
+              state.isPlaying = false;
+              state.ytShouldPlay = false;
+              updatePlayIcons();
+              setMusicStatusText('Lỗi phát nhúng · YouTube');
+              showToast('Video YouTube này không hỗ trợ phát nhúng hoặc link lỗi.', 'error');
+            },
+          },
+        });
+      }
+
       async function submitUserTrack(e) {
         e.preventDefault();
+        if (!state.isAdminLoggedIn) {
+          showToast('Chỉ Admin đã mở khóa quản trị mới có thể thêm bài hát!', 'error');
+          return;
+        }
         const title = document.getElementById('user-music-title').value.trim();
         const url = document.getElementById('user-music-url').value.trim();
         if (!title || !url) return;
         const parsed = parseMusicSource(url);
-        const id = 'usr_music_' + Date.now();
-        await dbWrite(`music/${id}`, {
+        const id = 'adm_music_' + Date.now();
+        const newTrack = {
           id,
           title,
           type: parsed.kind,
           url,
-          addedBy: 'Người dùng',
-        });
+          addedBy: 'Admin',
+          createdAt: Date.now(),
+        };
+        const ok = await dbWrite(`music/${id}`, newTrack);
+        if (!ok) return;
         e.target.reset();
         toggleAddTrackBox(false);
-        const idx = state.music.findIndex((m) => m.id === id);
-        if (idx >= 0) playTrackAtIndex(idx);
-        showToast('Đã thêm bản nhạc vào danh sách phát!');
+        let idx = state.music.findIndex((m) => m.id === id);
+        if (idx < 0) {
+          state.music.push(newTrack);
+          idx = state.music.length - 1;
+        }
+        playTrackAtIndex(idx);
+        showToast('Đã thêm bản nhạc mới và đồng bộ lên Playlist!');
       }
 
       function stopSynthAudio() {
@@ -3642,6 +4581,7 @@
         const embedBox = document.getElementById('external-embed-box');
 
         stopSynthAudio();
+        destroyYouTubePlayer();
         audioEl.pause();
         embedBox.innerHTML = '';
         embedBox.classList.add('hidden');
@@ -3649,32 +4589,96 @@
         state.isPlaying = true;
         updatePlayIcons();
 
-        const parsed = track.type === 'synth' ? { kind: 'synth', label: 'OST Mặc Định' } : parseMusicSource(track.url);
+        const parsed = getTrackParsed(track);
         document.getElementById('music-current-title').textContent = track.title;
-        document.getElementById('music-current-source').textContent = `Đang phát · ${parsed.label || 'OST'}`;
+        setMusicStatusText(`Đang phát · ${parsed.label || 'OST'}`);
 
         if (parsed.kind === 'synth') {
           startSynthLoop(track);
-        } else if (parsed.kind === 'youtube' || parsed.kind === 'spotify') {
+        } else if (parsed.kind === 'youtube' && parsed.videoId) {
+          document.getElementById('music-drawer').classList.remove('hidden');
+          mountYouTubePlayer(parsed.videoId, true);
+        } else if (parsed.kind === 'spotify' && parsed.embedUrl) {
           embedBox.classList.remove('hidden');
-          const height = parsed.kind === 'spotify' ? '80' : '150';
-          embedBox.innerHTML = `<iframe src="${escapeHtml(parsed.embedUrl)}" width="100%" height="${height}" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+          embedBox.innerHTML = `<iframe src="${escapeHtml(parsed.embedUrl)}" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
           document.getElementById('music-drawer').classList.remove('hidden');
         } else if (parsed.directUrl) {
           audioEl.src = parsed.directUrl;
-          audioEl.play().catch(() => {});
+          audioEl.play().catch(() => {
+            state.isPlaying = false;
+            updatePlayIcons();
+            setMusicStatusText('Nhấn Phát để nghe · ' + (parsed.label || 'Audio'));
+          });
         }
         renderPlaylistUI();
       }
 
       function togglePlayMusic() {
         if (!state.music.length) return;
+        const track = state.music[state.currentTrackIndex] || state.music[0];
+        const parsed = getTrackParsed(track);
         const audioEl = document.getElementById('html-audio-player');
+
+        if (parsed.kind === 'youtube' && parsed.videoId) {
+          if (state.ytPendingVideoId === parsed.videoId && !state.ytPlayer) {
+            state.ytShouldPlay = !state.ytShouldPlay;
+            state.isPlaying = state.ytShouldPlay;
+            setMusicStatusText(state.ytShouldPlay ? 'Đang kết nối YouTube...' : 'Đã tạm dừng · YouTube');
+            updatePlayIcons();
+            return;
+          }
+
+          if (state.ytPlayer && state.ytActiveVideoId === parsed.videoId) {
+            const YTState = window.YT && window.YT.PlayerState ? window.YT.PlayerState : { PLAYING: 1, BUFFERING: 3 };
+            let ytCurrentState = -1;
+            try {
+              if (typeof state.ytPlayer.getPlayerState === 'function') {
+                ytCurrentState = state.ytPlayer.getPlayerState();
+              }
+            } catch (_) {}
+
+            const currentlyActive =
+              state.isPlaying || ytCurrentState === YTState.PLAYING || ytCurrentState === YTState.BUFFERING;
+
+            if (currentlyActive) {
+              state.isPlaying = false;
+              state.ytShouldPlay = false;
+              try {
+                if (state.ytReady && typeof state.ytPlayer.pauseVideo === 'function') {
+                  state.ytPlayer.pauseVideo();
+                }
+              } catch (_) {}
+              setMusicStatusText('Đã tạm dừng · YouTube');
+            } else {
+              state.isPlaying = true;
+              state.ytShouldPlay = true;
+              try {
+                if (state.ytReady && typeof state.ytPlayer.playVideo === 'function') {
+                  state.ytPlayer.playVideo();
+                }
+              } catch (_) {}
+              setMusicStatusText('Đang phát · YouTube');
+            }
+            updatePlayIcons();
+            return;
+          }
+
+          playTrackAtIndex(state.currentTrackIndex);
+          return;
+        }
+
         if (state.isPlaying) {
           state.isPlaying = false;
           stopSynthAudio();
           audioEl.pause();
-          document.getElementById('music-current-source').textContent = 'Đã tạm dừng';
+          setMusicStatusText(`Đã tạm dừng · ${parsed.label || 'OST'}`);
+        } else if ((parsed.kind === 'audio' || parsed.kind === 'drive') && audioEl.src && audioEl.paused && audioEl.currentTime > 0) {
+          state.isPlaying = true;
+          audioEl.play().catch(() => {
+            state.isPlaying = false;
+            updatePlayIcons();
+          });
+          setMusicStatusText(`Đang phát · ${parsed.label || 'Audio'}`);
         } else {
           playTrackAtIndex(state.currentTrackIndex);
         }
@@ -3682,18 +4686,28 @@
       }
 
       function nextTrack() {
+        if (!state.music.length) return;
         playTrackAtIndex(state.currentTrackIndex + 1);
       }
 
       function prevTrack() {
+        if (!state.music.length) return;
         playTrackAtIndex(state.currentTrackIndex - 1);
       }
 
       function renderPlaylistUI() {
         const container = document.getElementById('music-playlist-items');
         if (!container) return;
-        if (state.music.length && document.getElementById('music-current-title').textContent === 'Đang tải OST...') {
-          document.getElementById('music-current-title').textContent = state.music[0].title;
+        if (state.currentTrackIndex >= state.music.length) {
+          state.currentTrackIndex = 0;
+        }
+        const titleEl = document.getElementById('music-current-title');
+        if (titleEl) {
+          if (state.music.length && state.music[state.currentTrackIndex]) {
+            titleEl.textContent = state.music[state.currentTrackIndex].title;
+          } else {
+            titleEl.textContent = 'Chưa có bài hát';
+          }
         }
         container.innerHTML = state.music
           .map((m, idx) => {
@@ -3715,15 +4729,50 @@
           .join('');
       }
 
+      function setupAudioElementSync() {
+        const audioEl = document.getElementById('html-audio-player');
+        if (!audioEl) return;
+        audioEl.addEventListener('play', () => {
+          const track = state.music[state.currentTrackIndex];
+          const parsed = getTrackParsed(track);
+          if (parsed.kind === 'audio' || parsed.kind === 'drive') {
+            state.isPlaying = true;
+            updatePlayIcons();
+            setMusicStatusText(`Đang phát · ${parsed.label || 'Audio'}`);
+          }
+        });
+        audioEl.addEventListener('pause', () => {
+          const track = state.music[state.currentTrackIndex];
+          const parsed = getTrackParsed(track);
+          if ((parsed.kind === 'audio' || parsed.kind === 'drive') && state.isPlaying) {
+            state.isPlaying = false;
+            updatePlayIcons();
+            setMusicStatusText(`Đã tạm dừng · ${parsed.label || 'Audio'}`);
+          }
+        });
+        audioEl.addEventListener('ended', () => {
+          if (state.music.length > 1) {
+            nextTrack();
+          } else {
+            state.isPlaying = false;
+            updatePlayIcons();
+            setMusicStatusText('Đã phát xong');
+          }
+        });
+      }
+
       function setupFirstInteractionAutoplay() {
-        const startOnFirstInteract = () => {
+        const startOnFirstInteract = (e) => {
           if (state.hasAutoStarted) return;
           state.hasAutoStarted = true;
+          window.removeEventListener('pointerdown', startOnFirstInteract);
+          window.removeEventListener('keydown', startOnFirstInteract);
+          if (e && e.target && typeof e.target.closest === 'function' && e.target.closest('#music-player-dock')) {
+            return;
+          }
           if (!state.isPlaying && state.music.length) {
             playTrackAtIndex(0);
           }
-          window.removeEventListener('pointerdown', startOnFirstInteract);
-          window.removeEventListener('keydown', startOnFirstInteract);
         };
         window.addEventListener('pointerdown', startOnFirstInteract, { passive: true });
         window.addEventListener('keydown', startOnFirstInteract, { passive: true });
@@ -3737,6 +4786,18 @@
         if (box) {
           box.classList.toggle('hidden', !state.isAdminLoggedIn);
           box.classList.toggle('flex', state.isAdminLoggedIn);
+        }
+        const quickAddBtn = document.getElementById('music-quick-add-btn');
+        if (quickAddBtn) {
+          quickAddBtn.classList.toggle('hidden', !state.isAdminLoggedIn);
+        }
+        const drawerAddBtn = document.getElementById('music-drawer-add-btn');
+        if (drawerAddBtn) {
+          drawerAddBtn.classList.toggle('hidden', !state.isAdminLoggedIn);
+        }
+        if (!state.isAdminLoggedIn) {
+          const addForm = document.getElementById('user-add-music-form');
+          if (addForm) addForm.classList.add('hidden');
         }
       }
 
@@ -3775,6 +4836,7 @@
 
       function logoutAdmin() {
         state.isAdminLoggedIn = false;
+        state.editingMusicId = null;
         closeAdminPanel();
         updateAdminVisibility();
         renderForum();
@@ -3794,9 +4856,15 @@
         document.getElementById('admin-panel-modal').classList.remove('hidden');
         const statusEl = document.getElementById('admin-sync-status');
         if (statusEl) {
-          statusEl.textContent = state.useFirebase
-            ? 'Đang kết nối đồng bộ thời gian thực qua Firebase Realtime Database'
-            : 'Đang chạy chế độ Local Demo (Dán Firebase Config trong index.html để đồng bộ đa thiết bị)';
+          if (state.useFirebase) {
+            statusEl.textContent = 'Đang kết nối đồng bộ thời gian thực qua Firebase Realtime Database';
+          } else if (state.useFirebaseAuth) {
+            statusEl.textContent =
+              'Đã kết nối Firebase Auth & Analytics (iihsverse); nội dung lưu cục bộ (chưa có databaseURL Realtime Database)';
+          } else {
+            statusEl.textContent =
+              'Đang chạy chế độ Local Demo (Dán Firebase Config trong index.html để đồng bộ đa thiết bị)';
+          }
         }
         switchAdminTab(state.activeAdminTab);
       }
@@ -4146,15 +5214,54 @@
               </div>
             </div>`;
         } else if (state.activeAdminTab === 'music') {
+          if (!state.isAdminLoggedIn) {
+            container.innerHTML = `<p class="text-sm text-rose-500 font-bold">Vui lòng mở khóa quyền Admin để quản lý Thư Viện Nhạc.</p>`;
+            return;
+          }
+          const editTrack = state.editingMusicId ? state.music.find((m) => m.id === state.editingMusicId) : null;
+          const isSynthEdit = editTrack && editTrack.type === 'synth';
           container.innerHTML = `
             <div class="max-w-2xl space-y-5">
               <form onsubmit="adminAddMusic(event)" class="p-4 rounded-2xl bg-[#FDF2F8] dark:bg-darkCard border border-[#FF8FBA]/60 space-y-3">
-                <h4 class="font-bold text-sm">Thêm Bản Nhạc Mặc Định (Spotify / YouTube / Google Drive)</h4>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <input id="adm-music-title" type="text" required placeholder="Tên bản nhạc OST..." class="px-3.5 py-2 rounded-xl text-sm bg-white dark:bg-darkSurface border border-[#FF8FBA]/60" />
-                  <input id="adm-music-url" type="url" required placeholder="Link YouTube, Spotify hoặc Google Drive..." class="px-3.5 py-2 rounded-xl text-sm bg-white dark:bg-darkSurface border border-[#FF8FBA]/60" />
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-bold text-sm">
+                    ${editTrack ? 'Chỉnh Sửa Bài Hát Trong Playlist' : 'Thêm Bản Nhạc Mới (Spotify / YouTube / Google Drive)'}
+                  </h4>
+                  ${
+                    editTrack
+                      ? `<button type="button" onclick="cancelEditMusic()" class="text-xs font-bold text-[#EC4899] hover:underline">Hủy sửa</button>`
+                      : ''
+                  }
                 </div>
-                <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#EC4899]">Thêm Vào Thư Viện Nhạc</button>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input
+                    id="adm-music-title"
+                    type="text"
+                    required
+                    value="${escapeHtml(editTrack?.title || '')}"
+                    placeholder="Tên bản nhạc OST..."
+                    class="px-3.5 py-2 rounded-xl text-sm bg-white dark:bg-darkSurface border border-[#FF8FBA]/60"
+                  />
+                  <input
+                    id="adm-music-url"
+                    type="${isSynthEdit ? 'text' : 'url'}"
+                    required
+                    value="${escapeHtml(editTrack?.url || '')}"
+                    ${isSynthEdit ? 'readonly' : ''}
+                    placeholder="Link YouTube, Spotify hoặc Google Drive..."
+                    class="px-3.5 py-2 rounded-xl text-sm bg-white dark:bg-darkSurface border border-[#FF8FBA]/60 ${isSynthEdit ? 'opacity-70' : ''}"
+                  />
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#EC4899] hover:opacity-95 transition-opacity">
+                    ${editTrack ? 'Lưu Cập Nhật Bài Hát' : 'Thêm Vào Thư Viện Nhạc'}
+                  </button>
+                  ${
+                    editTrack
+                      ? `<button type="button" onclick="cancelEditMusic()" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-pink-200">Tạo bài mới</button>`
+                      : ''
+                  }
+                </div>
               </form>
               <div class="space-y-2.5">
                 ${state.music
@@ -4165,7 +5272,10 @@
                         <p class="text-sm font-bold truncate">${escapeHtml(m.title)}</p>
                         <p class="text-xs text-slate-500 truncate">${escapeHtml(m.addedBy || 'Admin')} · ${escapeHtml(m.url)}</p>
                       </div>
-                      <button type="button" onclick="adminDeleteMusic('${escapeHtml(m.id)}')" class="text-xs font-bold text-rose-500 hover:underline shrink-0">Xóa</button>
+                      <div class="flex items-center gap-3 shrink-0">
+                        <button type="button" onclick="startEditMusic('${escapeHtml(m.id)}')" class="text-xs font-bold text-[#EC4899] hover:underline">Sửa</button>
+                        <button type="button" onclick="adminDeleteMusic('${escapeHtml(m.id)}')" class="text-xs font-bold text-rose-500 hover:underline">Xóa</button>
+                      </div>
                     </div>`
                   )
                   .join('')}
@@ -4528,16 +5638,17 @@
           },
           screenshots: screenshotUrls,
           linkClicks: existing ? Number(existing.linkClicks || 0) : 0,
-          createdAt: existing ? existing.createdAt : Date.now(),
+          createdAt: existing && existing.createdAt ? existing.createdAt : Date.now(),
         };
 
-        await dbWrite(`games/${id}`, payload);
+        const ok = await dbWrite(`games/${id}`, payload);
+        if (!ok) return;
         state.editingGameId = null;
         showToast(isEdit ? 'Đã cập nhật hồ sơ game!' : 'Đã đăng bài review game mới!');
       }
 
       async function adminDeleteGame(id) {
-        await dbWrite(`games/${id}`, null);
+        if (!(await dbWrite(`games/${id}`, null))) return;
         if (state.editingGameId === id) state.editingGameId = null;
         if (state.activeGameId === id) goBackToHome();
         showToast('Đã xóa hồ sơ game.');
@@ -4547,27 +5658,70 @@
         e.preventDefault();
         const val = document.getElementById('adm-new-tag').value.trim();
         if (!val || state.tags.includes(val)) return;
-        await dbWrite('tags', [...state.tags, val]);
+        if (!(await dbWrite('tags', [...state.tags, val]))) return;
         showToast('Đã thêm tag thể loại mới!');
       }
 
       async function adminDeleteTag(idx) {
-        await dbWrite('tags', state.tags.filter((_, i) => i !== idx));
+        if (!(await dbWrite('tags', state.tags.filter((_, i) => i !== idx)))) return;
         showToast('Đã xóa tag thể loại.');
+      }
+
+      function startEditMusic(id) {
+        if (!state.isAdminLoggedIn) return;
+        state.editingMusicId = id;
+        renderAdminTabContent();
+      }
+
+      function cancelEditMusic() {
+        state.editingMusicId = null;
+        renderAdminTabContent();
       }
 
       async function adminAddMusic(e) {
         e.preventDefault();
+        if (!state.isAdminLoggedIn) {
+          showToast('Chỉ Admin đã mở khóa quản trị mới có thể thêm hoặc sửa nhạc!', 'error');
+          return;
+        }
         const title = document.getElementById('adm-music-title').value.trim();
         const url = document.getElementById('adm-music-url').value.trim();
-        const id = 'adm_music_' + Date.now();
-        await dbWrite(`music/${id}`, { id, title, url, type: parseMusicSource(url).kind, addedBy: 'Admin' });
-        showToast('Đã thêm bản nhạc mặc định mới!');
+        if (!title || !url) return;
+
+        const isEdit = Boolean(state.editingMusicId);
+        const existing = isEdit ? state.music.find((m) => m.id === state.editingMusicId) : null;
+        const id = isEdit && existing ? existing.id : 'adm_music_' + Date.now();
+        const payload = existing
+          ? {
+              ...existing,
+              title,
+              url: existing.type === 'synth' ? existing.url : url,
+              type: existing.type === 'synth' ? 'synth' : parseMusicSource(url).kind,
+              addedBy: existing.addedBy || 'Admin',
+              createdAt: existing.createdAt || Date.now(),
+            }
+          : {
+              id,
+              title,
+              url,
+              type: parseMusicSource(url).kind,
+              addedBy: 'Admin',
+              createdAt: Date.now(),
+            };
+
+        if (!(await dbWrite(`music/${id}`, payload))) return;
+        state.editingMusicId = null;
+        showToast(isEdit ? 'Đã cập nhật bài hát và đồng bộ lên Firebase!' : 'Đã thêm bản nhạc mới và đồng bộ lên Firebase!');
       }
 
       async function adminDeleteMusic(id) {
-        await dbWrite(`music/${id}`, null);
-        showToast('Đã xóa bản nhạc.');
+        if (!state.isAdminLoggedIn) {
+          showToast('Chỉ Admin đã mở khóa quản trị mới có thể xóa nhạc!', 'error');
+          return;
+        }
+        if (!(await dbWrite(`music/${id}`, null))) return;
+        if (state.editingMusicId === id) state.editingMusicId = null;
+        showToast('Đã xóa bản nhạc khỏi Playlist.');
       }
 
       async function adminSaveAnnouncement(e) {
@@ -4577,18 +5731,19 @@
         const isEdit = Boolean(state.editingAnnId);
         const existing = isEdit ? state.announcements.find((a) => a.id === state.editingAnnId) : null;
         const id = isEdit ? state.editingAnnId : 'ann_' + Date.now();
-        await dbWrite(`announcements/${id}`, {
+        const ok = await dbWrite(`announcements/${id}`, {
           id,
           title,
           content,
-          createdAt: existing ? existing.createdAt : Date.now(),
+          createdAt: existing && existing.createdAt ? existing.createdAt : Date.now(),
         });
+        if (!ok) return;
         state.editingAnnId = null;
         showToast(isEdit ? 'Đã sửa thông báo!' : 'Đã đăng thông báo mới!');
       }
 
       async function adminDeleteAnnouncement(id) {
-        await dbWrite(`announcements/${id}`, null);
+        if (!(await dbWrite(`announcements/${id}`, null))) return;
         showToast('Đã xóa thông báo.');
       }
 
@@ -4597,8 +5752,8 @@
         const title = document.getElementById('adm-edit-topic-title').value.trim();
         const content = document.getElementById('adm-edit-topic-content').value.trim();
         if (!title || !content) return;
-        await dbWrite(`forumTopics/${topicId}/title`, title);
-        await dbWrite(`forumTopics/${topicId}/content`, content);
+        if (!(await dbWrite(`forumTopics/${topicId}/title`, title))) return;
+        if (!(await dbWrite(`forumTopics/${topicId}/content`, content))) return;
         state.editingTopicId = null;
         showToast('Đã cập nhật bài đăng Admin!');
       }
@@ -4619,12 +5774,12 @@
           showToast('Vui lòng nhập link ảnh hợp lệ (https://...).', 'error');
           return;
         }
-        await dbWrite('profile/avatarUrl', rawUrl);
+        if (!(await dbWrite('profile/avatarUrl', rawUrl))) return;
         showToast(rawUrl ? 'Đã cập nhật Avatar mới!' : 'Đã đặt lại Avatar về mặc định!');
       }
 
       async function adminResetProfileAvatar() {
-        await dbWrite('profile/avatarUrl', '');
+        if (!(await dbWrite('profile/avatarUrl', ''))) return;
         showToast('Đã xóa Avatar về mặc định!');
       }
 
@@ -4632,7 +5787,7 @@
         e.preventDefault();
         const statusInput = document.getElementById('adm-profile-status');
         const nextStatus = statusInput ? statusInput.value.trim() : '';
-        await dbWrite('profile/statusText', nextStatus);
+        if (!(await dbWrite('profile/statusText', nextStatus))) return;
         showToast(nextStatus ? 'Đã cập nhật và đồng bộ trạng thái hiện tại!' : 'Đã ẩn dòng trạng thái hiện tại.');
       }
 
@@ -4659,7 +5814,7 @@
           current.push(text);
         }
         state.editingProfileParaIdx = null;
-        await dbWrite('profile/paragraphs', current);
+        if (!(await dbWrite('profile/paragraphs', current))) return;
         showToast(isEdit ? 'Đã cập nhật đoạn giới thiệu!' : 'Đã thêm đoạn giới thiệu mới!');
       }
 
@@ -4667,23 +5822,694 @@
         const current = [...(state.profile?.paragraphs || [])];
         const next = current.filter((_, i) => i !== idx);
         if (state.editingProfileParaIdx === idx) state.editingProfileParaIdx = null;
-        await dbWrite('profile/paragraphs', next);
+        if (!(await dbWrite('profile/paragraphs', next))) return;
         showToast('Đã xóa đoạn giới thiệu.');
       }
 
       // =========================================================================
-      // LIGHT / DARK MODE
+      // LIGHT / DARK MODE + COLOR THEME + MENU NỔI ĐẦU TRANG
       // =========================================================================
+      const COLOR_THEMES = {
+        pink: { name: 'Hồng Anh Đào', sparkles: ['#EC4899', '#FF8FBA', '#F9A8D4', '#FDE68A', '#FFFFFF'] },
+        lavender: { name: 'Tím Lavender', sparkles: ['#9333EA', '#C084FC', '#E9D5FF', '#FDE68A', '#FFFFFF'] },
+        sky: { name: 'Xanh Bầu Trời', sparkles: ['#0284C7', '#7DD3FC', '#BAE6FD', '#FDE68A', '#FFFFFF'] },
+        mint: { name: 'Xanh Bạc Hà', sparkles: ['#059669', '#6EE7B7', '#A7F3D0', '#FDE68A', '#FFFFFF'] },
+        peach: { name: 'Cam Đào Ngọt', sparkles: ['#EA580C', '#FDBA74', '#FED7AA', '#FDE68A', '#FFFFFF'] },
+      };
+      let activeColorTheme = 'pink';
+
+      function updateThemeButtonsUI() {
+        const isDark = document.documentElement.classList.contains('dark');
+        const darkLabel = document.getElementById('menu-darkmode-label');
+        if (darkLabel) darkLabel.textContent = isDark ? 'Chế độ Sáng' : 'Chế độ Tối';
+
+        const themeMeta = COLOR_THEMES[activeColorTheme] || COLOR_THEMES.pink;
+        const nameEl = document.getElementById('active-theme-name');
+        if (nameEl) nameEl.textContent = themeMeta.name;
+
+        document.querySelectorAll('.theme-swatch-btn').forEach((btn) => {
+          const isSelected = btn.dataset.themeChoice === activeColorTheme;
+          btn.classList.toggle('ring-2', isSelected);
+          btn.classList.toggle('ring-offset-2', isSelected);
+          btn.classList.toggle('ring-[#EC4899]', isSelected);
+          btn.classList.toggle('scale-110', isSelected);
+          btn.innerHTML = isSelected ? '&#10003;' : '';
+        });
+      }
+
+      function setColorTheme(themeId, silent = false) {
+        activeColorTheme = COLOR_THEMES[themeId] ? themeId : 'pink';
+        document.documentElement.setAttribute('data-color-theme', activeColorTheme);
+        localStorage.setItem('iihs_color_theme', activeColorTheme);
+        updateThemeButtonsUI();
+        if (!silent) {
+          spawnSparkleBurst(window.innerWidth - 90, 90, 14);
+          showToast(`Đã đổi Theme sang ${COLOR_THEMES[activeColorTheme].name}!`);
+        }
+      }
+
+      function toggleThemePickerPanel() {
+        const panel = document.getElementById('theme-swatch-panel');
+        const btn = document.getElementById('theme-picker-toggle-btn');
+        const cursorPanel = document.getElementById('cursor-picker-panel');
+        const cursorBtn = document.getElementById('menu-cursor-toggle-btn');
+        if (!panel) return;
+        const willOpen = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden', !willOpen);
+        if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        if (willOpen && cursorPanel && !cursorPanel.classList.contains('hidden')) {
+          cursorPanel.classList.add('hidden');
+          if (cursorBtn) cursorBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      function openHeaderMenu() {
+        const overlay = document.getElementById('header-menu-overlay');
+        const trigger = document.getElementById('header-actions-menu-btn');
+        if (!overlay) return;
+        overlay.classList.remove('hidden');
+        if (trigger) trigger.setAttribute('aria-expanded', 'true');
+        updateThemeButtonsUI();
+        updateVisitorWeatherButtonUI();
+        renderAccountUI();
+        updateMusicDockVisibilityUI();
+        updateCursorUI();
+      }
+
+      function closeHeaderMenu() {
+        const overlay = document.getElementById('header-menu-overlay');
+        const trigger = document.getElementById('header-actions-menu-btn');
+        if (!overlay) return;
+        overlay.classList.add('hidden');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      }
+
+      function toggleHeaderMenu() {
+        const overlay = document.getElementById('header-menu-overlay');
+        if (!overlay) return;
+        if (overlay.classList.contains('hidden')) {
+          openHeaderMenu();
+        } else {
+          closeHeaderMenu();
+        }
+      }
+
       function initTheme() {
         if (localStorage.getItem('iihs_theme') === 'dark') {
           document.documentElement.classList.add('dark');
         }
+        const savedColor = localStorage.getItem('iihs_color_theme') || 'pink';
+        setColorTheme(savedColor, true);
       }
 
       function toggleTheme() {
         const isDark = document.documentElement.classList.toggle('dark');
         localStorage.setItem('iihs_theme', isDark ? 'dark' : 'light');
-        spawnSparkleBurst(window.innerWidth - 90, 40, 14);
+        updateThemeButtonsUI();
+        spawnSparkleBurst(window.innerWidth - 90, 70, 14);
+      }
+
+      // =========================================================================
+      // ĐỔI CON TRỎ CHUỘT (6 KIỂU SVG INLINE CHO GIAO DIỆN MÁY TÍNH)
+      // =========================================================================
+      const CUSTOM_CURSORS = [
+        {
+          id: 'default',
+          name: 'Trái tim & sao',
+          hotspot: '6 4',
+          svg: "<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M13.5 23.5C13.5 23.5 3.8 17 3.8 9.8C3.8 6.4 6.4 4 9.5 4C11.5 4 12.9 5.1 13.5 6.4C14.1 5.1 15.5 4 17.5 4C20.6 4 23.2 6.4 23.2 9.8C23.2 17 13.5 23.5 13.5 23.5Z' fill='#FF8FBA' stroke='#FFFFFF' stroke-width='1.8'/><path d='M22 2.5 L22.8 4.4 L24.8 5 L22.8 5.6 L22 7.5 L21.2 5.6 L19.2 5 L21.2 4.4 Z' fill='#EC4899' stroke='#FFFFFF' stroke-width='0.7'/><circle cx='8.8' cy='8.6' r='1.4' fill='#FDF2F8'/></svg>",
+        },
+        {
+          id: 'pixel-sword',
+          name: 'Thanh kiếm pixel',
+          hotspot: '3 3',
+          svg: "<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M3 3h5v2h2v2h2v2h2v2h2v2h2v2l-3 3-2-2-2-2-2-2-2-2-2-2-2-2V3z' fill='#F9A8D4' stroke='#831843' stroke-width='1.4' stroke-linejoin='miter'/><path d='M17 15l3-3 2 2-3 3 3 3-2 2-3-3-3 3-2-2 3-3z' fill='#EC4899' stroke='#FFFFFF' stroke-width='1.1'/><rect x='20' y='20' width='4' height='4' fill='#FDE68A' stroke='#831843' stroke-width='1'/></svg>",
+        },
+        {
+          id: 'gamepad',
+          name: 'Tay cầm chơi game',
+          hotspot: '6 8',
+          svg: "<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M6 10h16a4 4 0 0 1 3.8 5.2l-1.3 4.5a2.6 2.6 0 0 1-4.5.9l-2.1-2.4h-7.8l-2.1 2.4a2.6 2.6 0 0 1-4.5-.9L2.2 15.2A4 4 0 0 1 6 10z' fill='#FF8FBA' stroke='#FFFFFF' stroke-width='1.7'/><path d='M8.2 12.2v3.6M6.4 14h3.6' stroke='#FFFFFF' stroke-width='1.8' stroke-linecap='round'/><circle cx='18.5' cy='13' r='1.2' fill='#FDE68A'/><circle cx='20.8' cy='14.8' r='1.2' fill='#EC4899'/></svg>",
+        },
+        {
+          id: 'magic-wand',
+          name: 'Đũa phép phát sáng',
+          hotspot: '5 5',
+          svg: "<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><circle cx='8' cy='8' r='6.5' fill='#FDE68A' opacity='0.45'/><path d='M10 10L24 24' stroke='#EC4899' stroke-width='3.2' stroke-linecap='round'/><path d='M10 10L24 24' stroke='#FFFFFF' stroke-width='1.2' stroke-linecap='round'/><path d='M8 2l1.6 4.1L13.8 7.8 9.6 9.4 8 13.6 6.4 9.4 2.2 7.8l4.2-1.7z' fill='#FDE68A' stroke='#EC4899' stroke-width='1.1'/><circle cx='16' cy='4.5' r='1.1' fill='#FF8FBA'/><circle cx='4' cy='15' r='1.1' fill='#FFFFFF'/></svg>",
+        },
+        {
+          id: 'cat-paw',
+          name: 'Bàn tay mèo cute',
+          hotspot: '14 8',
+          svg: "<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><ellipse cx='14' cy='17.5' rx='6.8' ry='5.8' fill='#FFFFFF' stroke='#EC4899' stroke-width='1.7'/><circle cx='7.2' cy='10.8' r='2.3' fill='#FFFFFF' stroke='#EC4899' stroke-width='1.4'/><circle cx='11.6' cy='7.4' r='2.3' fill='#FFFFFF' stroke='#EC4899' stroke-width='1.4'/><circle cx='16.4' cy='7.4' r='2.3' fill='#FFFFFF' stroke='#EC4899' stroke-width='1.4'/><circle cx='20.8' cy='10.8' r='2.3' fill='#FFFFFF' stroke='#EC4899' stroke-width='1.4'/><ellipse cx='14' cy='18.2' rx='3.2' ry='2.5' fill='#FF8FBA'/><circle cx='11.6' cy='7.4' r='1' fill='#FF8FBA'/><circle cx='16.4' cy='7.4' r='1' fill='#FF8FBA'/></svg>",
+        },
+        {
+          id: 'pixel-arrow',
+          name: 'Mũi tên pixel',
+          hotspot: '3 2',
+          svg: "<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M4 3h2v2h2v2h2v2h2v2h2v2h2v2h2v2h-6v4h2v3h-4v-3h-2v-4H4V3z' fill='#FF8FBA' stroke='#831843' stroke-width='1.5' stroke-linejoin='miter'/><rect x='6' y='6' width='2' height='8' fill='#FFFFFF'/></svg>",
+        },
+      ];
+
+      function buildCursorCssValue(cursorObj) {
+        const encoded = encodeURIComponent(cursorObj.svg)
+          .replace(/'/g, '%27')
+          .replace(/"/g, '%22');
+        return `url("data:image/svg+xml,${encoded}") ${cursorObj.hotspot}, auto`;
+      }
+
+      function updateCursorUI() {
+        const active = CUSTOM_CURSORS.find((c) => c.id === state.customCursor) || CUSTOM_CURSORS[0];
+        const nameEl = document.getElementById('active-cursor-name');
+        if (nameEl) nameEl.textContent = active.name;
+
+        const grid = document.getElementById('cursor-options-grid');
+        if (!grid) return;
+        grid.innerHTML = CUSTOM_CURSORS.map((c) => {
+          const isSelected = c.id === active.id;
+          return `
+            <button
+              type="button"
+              onclick="setCustomCursor('${c.id}')"
+              class="flex items-center gap-2 px-2.5 py-2 rounded-xl border text-left transition-all ${
+                isSelected
+                  ? 'border-[#EC4899] bg-[#FDF2F8] dark:bg-darkCard text-[#EC4899] dark:text-[#FF8FBA] shadow-sm'
+                  : 'border-[#FF8FBA]/35 bg-white/80 dark:bg-darkSurface text-slate-700 dark:text-pink-100 hover:border-[#FF8FBA]'
+              }"
+            >
+              <span class="w-6 h-6 shrink-0 flex items-center justify-center">${c.svg}</span>
+              <span class="text-[11px] font-bold leading-tight truncate">${escapeHtml(c.name)}</span>
+            </button>`;
+        }).join('');
+      }
+
+      function setCustomCursor(cursorId, silent = false) {
+        const target = CUSTOM_CURSORS.find((c) => c.id === cursorId) || CUSTOM_CURSORS[0];
+        state.customCursor = target.id;
+        localStorage.setItem('iihs_custom_cursor', target.id);
+        document.documentElement.style.setProperty('--custom-cursor', buildCursorCssValue(target));
+        updateCursorUI();
+        if (!silent) {
+          showToast(`Đã đổi con trỏ chuột sang: ${target.name}!`);
+        }
+      }
+
+      function toggleCursorPickerPanel() {
+        const panel = document.getElementById('cursor-picker-panel');
+        const btn = document.getElementById('menu-cursor-toggle-btn');
+        const themePanel = document.getElementById('theme-swatch-panel');
+        const themeBtn = document.getElementById('theme-picker-toggle-btn');
+        if (!panel) return;
+        const willOpen = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden', !willOpen);
+        if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        if (willOpen) {
+          updateCursorUI();
+          if (themePanel && !themePanel.classList.contains('hidden')) {
+            themePanel.classList.add('hidden');
+            if (themeBtn) themeBtn.setAttribute('aria-expanded', 'false');
+          }
+        }
+      }
+
+      function initCursor() {
+        setCustomCursor(localStorage.getItem('iihs_custom_cursor') || 'default', true);
+      }
+
+      // =========================================================================
+      // BẬT / TẮT KHUNG TRÌNH PHÁT NHẠC BÊN NGOÀI
+      // =========================================================================
+      function updateMusicDockVisibilityUI() {
+        const dock = document.getElementById('music-player-dock');
+        const btn = document.getElementById('menu-music-visibility-btn');
+        const iconOn = document.getElementById('music-dock-icon-on');
+        const iconOff = document.getElementById('music-dock-icon-off');
+        const label = document.getElementById('menu-music-label');
+
+        if (dock) {
+          dock.classList.toggle('hidden', !state.isMusicDockVisible);
+        }
+        if (iconOn) iconOn.classList.toggle('hidden', !state.isMusicDockVisible);
+        if (iconOff) iconOff.classList.toggle('hidden', state.isMusicDockVisible);
+        if (label) label.textContent = state.isMusicDockVisible ? 'Nhạc: Hiện' : 'Nhạc: Ẩn';
+        if (btn) {
+          btn.classList.toggle('opacity-65', !state.isMusicDockVisible);
+          btn.title = state.isMusicDockVisible ? 'Ẩn trình phát nhạc' : 'Hiện trình phát nhạc';
+        }
+      }
+
+      function toggleMusicDockVisibility() {
+        state.isMusicDockVisible = !state.isMusicDockVisible;
+        localStorage.setItem('iihs_music_dock_visible', state.isMusicDockVisible ? 'true' : 'false');
+        updateMusicDockVisibilityUI();
+        showToast(state.isMusicDockVisible ? 'Đã hiện trình phát nhạc đĩa than!' : 'Đã ẩn trình phát nhạc đĩa than cho gọn giao diện.');
+      }
+
+      function initMusicDockVisibility() {
+        updateMusicDockVisibilityUI();
+      }
+
+      // =========================================================================
+      // TÀI KHOẢN NGƯỜI XEM (FIREBASE AUTH + LOCAL DEMO FALLBACK) & TỦ GAME
+      // =========================================================================
+      function buildDefaultUserAvatar(name) {
+        const initial = escapeHtml(((name || 'U').trim()[0] || 'U').toUpperCase());
+        const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#FF8FBA'/><stop offset='100%' stop-color='#EC4899'/></linearGradient></defs><circle cx='32' cy='32' r='32' fill='url(#g)'/><text x='32' y='40' text-anchor='middle' font-family='sans-serif' font-size='26' font-weight='bold' fill='#FFFFFF'>${initial}</text></svg>`;
+        return 'data:image/svg+xml,' + encodeURIComponent(svg);
+      }
+
+      function renderAccountUI() {
+        const user = state.currentUser;
+        const favCount = user ? state.favorites.length : 0;
+
+        const summary = document.getElementById('menu-account-summary');
+        const menuAvatar = document.getElementById('menu-user-avatar');
+        const menuName = document.getElementById('menu-user-name');
+        const menuEmail = document.getElementById('menu-user-email');
+
+        const guestIcon = document.getElementById('menu-account-icon-guest');
+        const btnAvatar = document.getElementById('menu-account-btn-avatar');
+        const btnLabel = document.getElementById('menu-account-label');
+
+        const favBadge = document.getElementById('menu-fav-badge');
+        if (favBadge) {
+          favBadge.textContent = favCount;
+          favBadge.classList.toggle('hidden', !user || favCount === 0);
+        }
+
+        const guestView = document.getElementById('account-guest-view');
+        const loggedView = document.getElementById('account-logged-in-view');
+        const modalTitle = document.getElementById('account-modal-title');
+        const modalAvatar = document.getElementById('account-modal-avatar');
+        const modalName = document.getElementById('account-modal-name');
+        const modalEmail = document.getElementById('account-modal-email');
+        const modalProvider = document.getElementById('account-modal-provider');
+        const modalFavCount = document.getElementById('account-modal-fav-count');
+
+        if (user) {
+          const avatarUrl = sanitizeUrl(user.photoURL) || buildDefaultUserAvatar(user.displayName || user.email);
+          if (summary) summary.classList.remove('hidden');
+          if (menuAvatar) menuAvatar.src = avatarUrl;
+          if (menuName) menuName.textContent = user.displayName || user.email || 'Người xem';
+          if (menuEmail) menuEmail.textContent = user.email || '';
+
+          if (guestIcon) guestIcon.classList.add('hidden');
+          if (btnAvatar) {
+            btnAvatar.src = avatarUrl;
+            btnAvatar.classList.remove('hidden');
+          }
+          if (btnLabel) btnLabel.textContent = (user.displayName || 'Tài khoản').split(' ')[0];
+
+          if (guestView) guestView.classList.add('hidden');
+          if (loggedView) loggedView.classList.remove('hidden');
+          if (modalTitle) modalTitle.textContent = 'Hồ Sơ Tài Khoản';
+          if (modalAvatar) modalAvatar.src = avatarUrl;
+          if (modalName) modalName.textContent = user.displayName || 'Người xem';
+          if (modalEmail) modalEmail.textContent = user.email || '';
+          if (modalProvider) modalProvider.textContent = user.providerLabel || 'Đã đăng nhập';
+          if (modalFavCount) modalFavCount.textContent = favCount;
+        } else {
+          if (summary) summary.classList.add('hidden');
+          if (guestIcon) guestIcon.classList.remove('hidden');
+          if (btnAvatar) btnAvatar.classList.add('hidden');
+          if (btnLabel) btnLabel.textContent = 'Đăng nhập';
+
+          if (guestView) guestView.classList.remove('hidden');
+          if (loggedView) loggedView.classList.add('hidden');
+          if (modalTitle) modalTitle.textContent = 'Tài Khoản Người Xem';
+        }
+      }
+
+      async function setCurrentUser(userObj) {
+        if (!userObj) {
+          state.currentUser = null;
+          state.favorites = [];
+          closeFavoritesDrawer();
+          renderAllUI();
+          return;
+        }
+
+        state.currentUser = {
+          uid: userObj.uid,
+          displayName: userObj.displayName || (userObj.email ? userObj.email.split('@')[0] : 'Người xem'),
+          email: userObj.email || '',
+          photoURL: userObj.photoURL || '',
+          providerLabel: userObj.providerLabel || 'Đã đăng nhập',
+        };
+        state.favorites = loadUserFavorites(state.currentUser.uid);
+
+        if (isFirebaseConfigured() && !state.useFirebase) {
+          connectRealtimeDatabase();
+        }
+
+        if (state.useFirebase && state.db) {
+          try {
+            await state.db.ref(`users/${state.currentUser.uid}/profile`).set({
+              displayName: state.currentUser.displayName,
+              email: state.currentUser.email,
+              photoURL: state.currentUser.photoURL,
+              updatedAt: Date.now(),
+            });
+            const snap = await state.db.ref(`users/${state.currentUser.uid}/favorites`).once('value');
+            const remoteVal = snap.val();
+            if (Array.isArray(remoteVal)) {
+              state.favorites = remoteVal;
+              saveUserFavorites(state.currentUser.uid, state.favorites);
+            } else if (remoteVal && typeof remoteVal === 'object') {
+              state.favorites = Object.values(remoteVal);
+              saveUserFavorites(state.currentUser.uid, state.favorites);
+            } else if (state.favorites.length > 0) {
+              await state.db.ref(`users/${state.currentUser.uid}/favorites`).set([...state.favorites]);
+            }
+          } catch (err) {
+            console.warn('Could not sync favorites from Firebase:', err);
+          }
+        }
+        renderAllUI();
+      }
+
+      function switchAuthTab(tab) {
+        state.authTab = tab === 'register' ? 'register' : 'login';
+        const isRegister = state.authTab === 'register';
+        const loginBtn = document.getElementById('auth-tab-login');
+        const regBtn = document.getElementById('auth-tab-register');
+        const nameField = document.getElementById('auth-name-field');
+        const submitBtn = document.getElementById('auth-submit-btn');
+        const errEl = document.getElementById('auth-error-msg');
+        if (errEl) errEl.classList.add('hidden');
+
+        if (loginBtn && regBtn) {
+          loginBtn.className = `py-2 rounded-xl text-xs font-bold transition-all ${
+            !isRegister
+              ? 'bg-gradient-to-r from-[#FF8FBA] to-[#EC4899] text-white shadow-sm'
+              : 'text-slate-600 dark:text-pink-200'
+          }`;
+          regBtn.className = `py-2 rounded-xl text-xs font-bold transition-all ${
+            isRegister
+              ? 'bg-gradient-to-r from-[#FF8FBA] to-[#EC4899] text-white shadow-sm'
+              : 'text-slate-600 dark:text-pink-200'
+          }`;
+        }
+        if (nameField) nameField.classList.toggle('hidden', !isRegister);
+        if (submitBtn) submitBtn.textContent = isRegister ? 'Tạo tài khoản mới' : 'Đăng nhập ngay';
+      }
+
+      function openAccountModal() {
+        closeHeaderMenu();
+        const modal = document.getElementById('account-auth-modal');
+        if (!modal) return;
+        const errEl = document.getElementById('auth-error-msg');
+        if (errEl) errEl.classList.add('hidden');
+        switchAuthTab(state.authTab || 'login');
+        renderAccountUI();
+        modal.classList.remove('hidden');
+      }
+
+      function closeAccountModal() {
+        const modal = document.getElementById('account-auth-modal');
+        if (modal) modal.classList.add('hidden');
+      }
+
+      function getDemoAccounts() {
+        try {
+          const raw = localStorage.getItem('iihs_demo_accounts_v1');
+          const parsed = raw ? JSON.parse(raw) : {};
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function loadDemoAuthSession() {
+        try {
+          const raw = localStorage.getItem('iihs_demo_session_v1');
+          const parsed = raw ? JSON.parse(raw) : null;
+          setCurrentUser(parsed);
+        } catch (_) {
+          setCurrentUser(null);
+        }
+      }
+
+      function saveDemoAuthSession(userObj) {
+        if (userObj) {
+          localStorage.setItem('iihs_demo_session_v1', JSON.stringify(userObj));
+        } else {
+          localStorage.removeItem('iihs_demo_session_v1');
+        }
+      }
+
+      async function submitEmailAuth(e) {
+        e.preventDefault();
+        const nameInput = document.getElementById('auth-name-input');
+        const emailInput = document.getElementById('auth-email-input');
+        const passInput = document.getElementById('auth-password-input');
+        const errEl = document.getElementById('auth-error-msg');
+
+        const displayName = nameInput ? nameInput.value.trim() : '';
+        const email = emailInput ? emailInput.value.trim().toLowerCase() : '';
+        const password = passInput ? passInput.value : '';
+
+        if (!email || !password) return;
+        if (errEl) errEl.classList.add('hidden');
+
+        if (state.useFirebaseAuth && typeof firebase !== 'undefined' && typeof firebase.auth === 'function') {
+          try {
+            if (state.authTab === 'register') {
+              const cred = await firebase.auth().createUserWithEmailAndPassword(email, password);
+              if (cred.user && displayName) {
+                await cred.user.updateProfile({ displayName });
+              }
+              await setCurrentUser({
+                uid: cred.user.uid,
+                displayName: displayName || cred.user.displayName || email.split('@')[0],
+                email: cred.user.email,
+                photoURL: cred.user.photoURL || '',
+                providerLabel: 'Firebase Email',
+              });
+              showToast('Đăng ký tài khoản thành công!');
+            } else {
+              await firebase.auth().signInWithEmailAndPassword(email, password);
+              showToast('Đăng nhập thành công!');
+            }
+            closeAccountModal();
+            if (passInput) passInput.value = '';
+          } catch (err) {
+            if (errEl) {
+              errEl.textContent = mapFirebaseAuthError(err);
+              errEl.classList.remove('hidden');
+            }
+          }
+          return;
+        }
+
+        // Fallback Local Demo Account (khi chưa cấu hình Firebase API Key thật)
+        const accounts = getDemoAccounts();
+        if (state.authTab === 'register') {
+          if (accounts[email]) {
+            if (errEl) {
+              errEl.textContent = 'Email này đã được đăng ký trước đó.';
+              errEl.classList.remove('hidden');
+            }
+            return;
+          }
+          const newAcc = {
+            uid: 'local_' + btoa(unescape(encodeURIComponent(email))).replace(/[^a-zA-Z0-9]/g, '').slice(0, 18),
+            displayName: displayName || email.split('@')[0],
+            email,
+            password,
+            photoURL: '',
+            providerLabel: 'Tài khoản Email (Local)',
+          };
+          accounts[email] = newAcc;
+          localStorage.setItem('iihs_demo_accounts_v1', JSON.stringify(accounts));
+          saveDemoAuthSession(newAcc);
+          await setCurrentUser(newAcc);
+          showToast(`Chào mừng ${newAcc.displayName} đến với Iihs Verse!`);
+          closeAccountModal();
+          if (passInput) passInput.value = '';
+        } else {
+          const existing = accounts[email];
+          if (!existing || existing.password !== password) {
+            if (errEl) {
+              errEl.textContent = 'Email hoặc mật khẩu không đúng (hoặc bạn chưa đăng ký).';
+              errEl.classList.remove('hidden');
+            }
+            return;
+          }
+          saveDemoAuthSession(existing);
+          await setCurrentUser(existing);
+          showToast(`Chào mừng ${existing.displayName} quay trở lại!`);
+          closeAccountModal();
+          if (passInput) passInput.value = '';
+        }
+      }
+
+      async function loginWithGoogle() {
+        const errEl = document.getElementById('auth-error-msg');
+        if (errEl) errEl.classList.add('hidden');
+
+        if (state.useFirebaseAuth && typeof firebase !== 'undefined' && typeof firebase.auth === 'function') {
+          try {
+            const provider = new firebase.auth.GoogleAuthProvider();
+            await firebase.auth().signInWithPopup(provider);
+            showToast('Đăng nhập Google thành công!');
+            closeAccountModal();
+          } catch (err) {
+            if (errEl) {
+              errEl.textContent = mapFirebaseAuthError(err);
+              errEl.classList.remove('hidden');
+            }
+          }
+          return;
+        }
+
+        // Local Demo Google Sign-In fallback khi chưa dán Firebase Key
+        const demoGoogleUser = {
+          uid: 'google_demo_visitor',
+          displayName: 'Bạn Ghé Thăm (Google Demo)',
+          email: 'wonderland.guest@gmail.com',
+          photoURL: '',
+          providerLabel: 'Google Demo',
+        };
+        saveDemoAuthSession(demoGoogleUser);
+        await setCurrentUser(demoGoogleUser);
+        showToast('Đã đăng nhập nhanh với tài khoản Google Demo!');
+        closeAccountModal();
+      }
+
+      async function logoutAccount() {
+        if (state.useFirebaseAuth && typeof firebase !== 'undefined' && typeof firebase.auth === 'function') {
+          try {
+            await firebase.auth().signOut();
+          } catch (err) {
+            console.warn('Sign out error:', err);
+          }
+        }
+        saveDemoAuthSession(null);
+        await setCurrentUser(null);
+        closeAccountModal();
+        showToast('Bạn đã đăng xuất tài khoản.');
+      }
+
+      function mapFirebaseAuthError(err) {
+        const code = err?.code || '';
+        if (code === 'auth/email-already-in-use') return 'Email này đã có tài khoản rồi.';
+        if (code === 'auth/invalid-email') return 'Địa chỉ email không hợp lệ.';
+        if (code === 'auth/weak-password') return 'Mật khẩu quá yếu (cần ít nhất 6 ký tự).';
+        if (code === 'auth/user-not-found' || code === 'auth/wrong-password' || code === 'auth/invalid-credential') {
+          return 'Email hoặc mật khẩu chưa chính xác.';
+        }
+        if (code === 'auth/popup-closed-by-user') return 'Bạn đã đóng cửa sổ đăng nhập Google.';
+        if (code === 'auth/popup-blocked') return 'Trình duyệt đang chặn cửa sổ bật lên (popup). Hãy cho phép popup rồi thử lại.';
+        if (code === 'auth/unauthorized-domain') {
+          const host = window.location.hostname || '(không xác định)';
+          return `Tên miền hiện tại chưa được cấp phép trong Firebase Console (Authentication → Settings → Authorized domains). Tên miền đang chạy: ${host}`;
+        }
+        if (code === 'auth/operation-not-allowed') {
+          return 'Phương thức đăng nhập này chưa được bật trong Firebase Authentication Console.';
+        }
+        return err?.message || 'Không thể đăng nhập lúc này. Vui lòng thử lại.';
+      }
+
+      function initAuth() {
+        if (state.useFirebaseAuth && typeof firebase !== 'undefined' && typeof firebase.auth === 'function') {
+          firebase.auth().onAuthStateChanged((fbUser) => {
+            if (fbUser) {
+              const providerId = fbUser.providerData?.[0]?.providerId || '';
+              setCurrentUser({
+                uid: fbUser.uid,
+                displayName: fbUser.displayName || (fbUser.email ? fbUser.email.split('@')[0] : 'Người xem'),
+                email: fbUser.email || '',
+                photoURL: fbUser.photoURL || '',
+                providerLabel: providerId.includes('google') ? 'Google' : 'Firebase Email',
+              });
+            } else {
+              setCurrentUser(null);
+            }
+          });
+          return;
+        }
+        loadDemoAuthSession();
+      }
+
+      function renderFavoritesDrawer() {
+        const listEl = document.getElementById('favorites-drawer-list');
+        const subEl = document.getElementById('favorites-drawer-subtitle');
+        if (!listEl || !subEl) return;
+
+        if (!state.currentUser) {
+          subEl.textContent = 'Yêu cầu đăng nhập';
+          listEl.innerHTML = '';
+          return;
+        }
+
+        const favGames = state.games.filter((g) => state.favorites.includes(g.id));
+        subEl.textContent = `${favGames.length} tựa game đã lưu`;
+
+        if (!favGames.length) {
+          listEl.innerHTML = `
+            <div class="rounded-2xl bg-[#FDF2F8] dark:bg-darkCard border border-[#FF8FBA]/40 p-6 text-center space-y-2.5">
+              <p class="font-display text-sm font-bold text-slate-800 dark:text-white">Tủ game đang trống</p>
+              <p class="text-xs text-slate-500 dark:text-pink-200/80">Hãy thả tim những bài review bạn thích để lưu nhanh vào đây nhé!</p>
+            </div>`;
+          return;
+        }
+
+        listEl.innerHTML = favGames
+          .map((g) => {
+            const imgUrl = convertDriveImageUrl(g.coverUrl);
+            const statusHtml = getPlayStatusBadgeHtml(g.playStatus);
+            return `
+              <div
+                onclick="closeFavoritesDrawer(); openGameDetail('${escapeHtml(g.id)}');"
+                class="group cursor-pointer rounded-2xl bg-white dark:bg-darkCard border border-[#FF8FBA]/45 hover:border-[#EC4899] p-2.5 flex items-center gap-3 shadow-sm transition-all"
+              >
+                <div class="w-16 h-16 rounded-xl overflow-hidden bg-pink-100 dark:bg-darkSurface shrink-0">
+                  <img
+                    src="${escapeHtml(imgUrl)}"
+                    alt="${escapeHtml(g.title)}"
+                    referrerpolicy="no-referrer"
+                    onerror="handleCoverImgError(this, '${escapeHtml(g.coverUrl)}')"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div class="hidden w-full h-full flex items-center justify-center text-[10px] text-[#EC4899] font-bold">Ảnh</div>
+                </div>
+                <div class="flex-1 min-w-0 space-y-1">
+                  <h4 class="font-display text-sm font-bold text-slate-800 dark:text-white truncate group-hover:text-[#EC4899] transition-colors">${escapeHtml(g.title)}</h4>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-[#FDF2F8] dark:bg-darkSurface text-[#EC4899] dark:text-[#FF8FBA] border border-[#FF8FBA]/50">${escapeHtml(g.score || '—')}</span>
+                    ${statusHtml}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); toggleFavorite('${escapeHtml(g.id)}');"
+                  aria-label="Bỏ khỏi Tủ Game Yêu Thích"
+                  title="Bỏ yêu thích"
+                  class="w-8 h-8 rounded-full bg-pink-50 dark:bg-darkSurface text-[#EC4899] hover:bg-rose-500 hover:text-white flex items-center justify-center transition-colors shrink-0"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </button>
+              </div>`;
+          })
+          .join('');
+      }
+
+      function openFavoritesDrawer() {
+        closeHeaderMenu();
+        if (!state.currentUser) {
+          showToast('Vui lòng đăng nhập tài khoản để mở Tủ Game Yêu Thích!', 'error');
+          openAccountModal();
+          return;
+        }
+        renderFavoritesDrawer();
+        const overlay = document.getElementById('favorites-drawer-overlay');
+        if (overlay) overlay.classList.remove('hidden');
+      }
+
+      function closeFavoritesDrawer() {
+        const overlay = document.getElementById('favorites-drawer-overlay');
+        if (overlay) overlay.classList.add('hidden');
       }
 
       // =========================================================================
@@ -4694,7 +6520,7 @@
 
       function spawnSparkleBurst(x, y, count = 4) {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const palette = ['#EC4899', '#FF8FBA', '#F9A8D4', '#FDE68A', '#FFFFFF'];
+        const palette = (COLOR_THEMES[activeColorTheme] || COLOR_THEMES.pink).sparkles;
         for (let i = 0; i < count; i++) {
           sparkles.push({
             x: x + (Math.random() - 0.5) * 14,
@@ -4800,6 +6626,7 @@
         const btn = document.getElementById('visitor-weather-toggle-btn');
         const iconOn = document.getElementById('weather-icon-on');
         const iconOff = document.getElementById('weather-icon-off');
+        const label = document.getElementById('menu-weather-label');
         if (!btn || !iconOn || !iconOff) return;
 
         const globalOff = state.weatherEffect === 'off';
@@ -4812,14 +6639,17 @@
           btn.classList.remove('opacity-60', 'text-slate-400', 'dark:text-pink-300/60');
           btn.classList.add('text-[#EC4899]', 'dark:text-[#FF8FBA]');
           btn.title = 'Tắt hiệu ứng hạt rơi trang trí';
+          if (label) label.textContent = 'Hạt rơi: Bật';
         } else if (globalOff) {
           btn.classList.add('opacity-60', 'text-slate-400', 'dark:text-pink-300/60');
           btn.classList.remove('text-[#EC4899]', 'dark:text-[#FF8FBA]');
           btn.title = 'Admin đang tắt hiệu ứng trang trí';
+          if (label) label.textContent = 'Hạt rơi: Tắt';
         } else {
           btn.classList.add('opacity-70', 'text-slate-400', 'dark:text-pink-300/60');
           btn.classList.remove('text-[#EC4899]', 'dark:text-[#FF8FBA]');
           btn.title = 'Bật lại hiệu ứng hạt rơi trang trí';
+          if (label) label.textContent = 'Hạt rơi: Tắt';
         }
       }
 
@@ -5103,6 +6933,9 @@
             setZenReadingMode(false);
             return;
           }
+          closeAccountModal();
+          closeFavoritesDrawer();
+          closeHeaderMenu();
           closeAnnouncementsModal();
           closeAdminLoginModal();
           closeAdminPanel();
@@ -5116,12 +6949,17 @@
       // Khởi động ứng dụng
       window.addEventListener('DOMContentLoaded', () => {
         initTheme();
+        initCursor();
+        initMusicDockVisibility();
         initSparkleCanvas();
         initWeatherCanvas();
         initBackToTop();
+        setupAudioElementSync();
+        ensureYouTubeApiLoaded();
         setupFirstInteractionAutoplay();
         updateAdminVisibility();
         initDatabase();
+        initAuth();
       });
     </script>
   </body>
