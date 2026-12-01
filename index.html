@@ -120,15 +120,18 @@
         --theme-soft-rgb: 253, 186, 116;
       }
 
-      /* Hình nền toàn trang cố định, giữ nguyên độ sắc nét (KHÔNG blur) */
-      body {
-        font-family: 'Nunito', system-ui, sans-serif;
-        background-color: #FDF2F8;
+      /* Hình nền toàn trang cố định (cover, fixed) + lớp phủ hài hòa */
+      #site-bg-layer {
         background-image: var(--bg-image);
         background-attachment: fixed;
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
+      }
+
+      body {
+        font-family: 'Nunito', system-ui, sans-serif;
+        background-color: #FDF2F8;
         overflow-x: hidden;
       }
 
@@ -674,8 +677,10 @@
   </head>
 
   <body class="min-h-screen text-slate-800 dark:text-pink-50 transition-colors duration-300 antialiased selection:bg-[#FF8FBA]/60 selection:text-pink-950">
-    <!-- Lớp phủ dịu nhẹ cho Dark Mode (KHÔNG blur để giữ nguyên độ sắc nét ảnh nền) -->
-    <div class="fixed inset-0 -z-10 pointer-events-none bg-transparent dark:bg-[#1A0D18]/45 transition-colors duration-300"></div>
+    <!-- Lớp hình nền toàn màn hình (cover, fixed) -->
+    <div id="site-bg-layer" aria-hidden="true" class="fixed inset-0 -z-20 pointer-events-none"></div>
+    <!-- Lớp phủ/độ mờ hài hòa giúp các thẻ nội dung phía trước luôn rõ nét, dễ đọc -->
+    <div id="site-bg-overlay" aria-hidden="true" class="fixed inset-0 -z-10 pointer-events-none bg-gradient-to-b from-[#FDF2F8]/25 via-[#FFF9FC]/15 to-[#FCE7F3]/30 dark:from-[#1A0D18]/55 dark:via-[#1A0D18]/45 dark:to-[#1A0D18]/60 backdrop-blur-[1px] transition-all duration-300"></div>
 
     <!-- Canvas hiệu ứng thời tiết / hạt rơi trang trí -->
     <canvas id="weather-canvas" aria-hidden="true"></canvas>
@@ -840,7 +845,7 @@
 
     <!-- =========================================================
          MENU NỔI TÙY CHỈNH Ở GÓC PHẢI ĐẦU TRANG (LÀM MỜ NỀN TOÀN TRANG)
-         7 nút hình tròn kích thước bằng nhau, nhỏ gọn & cân đối
+         8 nút hình tròn kích thước bằng nhau, nhỏ gọn & cân đối
          ========================================================= -->
     <div
       id="header-menu-overlay"
@@ -1041,6 +1046,24 @@
             </button>
             <span id="menu-cursor-label" class="text-[10.5px] font-bold text-slate-700 dark:text-pink-100 text-center leading-tight whitespace-nowrap">Con trỏ</span>
           </div>
+
+          <!-- Nút tròn 8: Đổi Background (Chỉ chọn từ bộ sưu tập do Admin thêm) -->
+          <div class="w-[64px] sm:w-[72px] flex flex-col items-center gap-1">
+            <button
+              type="button"
+              id="menu-bg-toggle-btn"
+              onclick="toggleBackgroundPickerPanel()"
+              aria-expanded="false"
+              aria-label="Đổi hình nền Background"
+              title="Đổi Background"
+              class="w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center border-2 border-[#FF8FBA]/80 dark:border-[#FF8FBA]/55 bg-[#FDF2F8] dark:bg-darkCard text-[#EC4899] dark:text-[#FF8FBA] hover:scale-105 hover:border-[#EC4899] shadow-sm transition-all"
+            >
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </button>
+            <span class="text-[10.5px] font-bold text-slate-700 dark:text-pink-100 text-center leading-tight whitespace-nowrap">Background</span>
+          </div>
         </div>
 
         <!-- Bảng chọn màu Theme giao diện -->
@@ -1105,6 +1128,27 @@
             <span id="active-cursor-name" class="text-[#EC4899] dark:text-[#FF8FBA]">Trái tim &amp; sao</span>
           </div>
           <div id="cursor-options-grid" class="grid grid-cols-2 gap-1.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Bảng Đổi Background (Chỉ chọn từ danh sách hình nền do Admin đã thêm) -->
+        <div id="background-picker-panel" class="hidden pt-3 border-t border-[#FF8FBA]/25 space-y-2.5 dreamy-enter">
+          <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-slate-600 dark:text-pink-200">
+            <span>Đổi Background</span>
+            <button
+              type="button"
+              id="viewer-bg-reset-btn"
+              onclick="resetViewerBackground()"
+              class="px-2 py-0.5 rounded-lg text-[10.5px] font-bold bg-[#FDF2F8] dark:bg-darkCard text-[#EC4899] dark:text-[#FF8FBA] border border-[#FF8FBA]/50 hover:bg-[#EC4899] hover:text-white transition-colors"
+            >
+              Về nền mặc định
+            </button>
+          </div>
+          <p class="text-[10.5px] text-slate-500 dark:text-pink-200/75 leading-snug">
+            Đang dùng: <strong id="active-bg-name" class="text-[#EC4899] dark:text-[#FF8FBA]">Nền Mặc Định</strong>
+          </p>
+          <div id="background-options-grid" class="grid grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-0.5">
             <!-- Populated by JS -->
           </div>
         </div>
@@ -1329,17 +1373,26 @@
           </div>
         </div>
 
-        <!-- LƯỚI DANH SÁCH HỒ SƠ REVIEW GAME -->
-        <div id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Populated by JS -->
-        </div>
+        <!-- KHU VỰC DANH SÁCH HỒ SƠ REVIEW GAME + PHÂN TRANG -->
+        <div id="games-list-section" class="space-y-6 scroll-mt-24 sm:scroll-mt-28">
+          <div id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Populated by JS -->
+          </div>
 
-        <div id="games-empty-state" class="hidden rounded-3xl bg-[#FFF9FC] dark:bg-darkSurface border-2 border-[#FF8FBA]/55 dark:border-[#FF8FBA]/35 p-12 text-center space-y-3 shadow-md">
-          <p class="font-display text-xl font-bold text-slate-800 dark:text-white">Chưa tìm thấy tựa game phù hợp</p>
-          <p class="text-sm text-slate-500 dark:text-pink-200/80">Thử xóa bộ lọc hoặc tìm bằng từ khóa khác nhé.</p>
-          <button type="button" onclick="resetFilters()" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-[#EC4899] hover:bg-pink-600 transition-colors">
-            Hiện tất cả game
-          </button>
+          <div id="games-empty-state" class="hidden rounded-3xl bg-[#FFF9FC] dark:bg-darkSurface border-2 border-[#FF8FBA]/55 dark:border-[#FF8FBA]/35 p-12 text-center space-y-3 shadow-md">
+            <p class="font-display text-xl font-bold text-slate-800 dark:text-white">Chưa tìm thấy tựa game phù hợp</p>
+            <p class="text-sm text-slate-500 dark:text-pink-200/80">Thử xóa bộ lọc hoặc tìm bằng từ khóa khác nhé.</p>
+            <button type="button" onclick="resetFilters()" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-[#EC4899] hover:bg-pink-600 transition-colors">
+              Hiện tất cả game
+            </button>
+          </div>
+
+          <!-- Thanh điều hướng phân trang (tự động ẩn khi <= 4 bài) -->
+          <nav
+            id="games-pagination"
+            aria-label="Phân trang danh sách bài review game"
+            class="hidden flex items-center justify-center pt-1"
+          ></nav>
         </div>
       </section>
 
@@ -1902,6 +1955,9 @@
                 <option value="sakura">Cánh hoa anh đào</option>
                 <option value="stars">Ngôi sao &amp; kim tuyến</option>
                 <option value="bubbles">Bong bóng xà phòng</option>
+                <option value="snow">Bông tuyết trắng mịn</option>
+                <option value="fireflies">Đom đóm phát sáng</option>
+                <option value="autumn">Lá phong mùa thu</option>
                 <option value="off">Tắt hiệu ứng</option>
               </select>
             </label>
@@ -2336,8 +2392,13 @@
           unlockHint: '',
           unlockPassword: '',
           score: '9.8/10',
-          firstImpression:
-            'Ngay từ những nốt nhạc đầu tiên khi bước xuống xe buýt tới Pelican Town, trò chơi lập tức mang lại cảm giác bình yên đến lạ. Mọi áp lực thường ngày dường như tan biến theo từng nhịp cuốc đất, tưới cây.',
+          specs: {
+            platform: 'PC, Mobile, Nintendo Switch, PS4/PS5, Xbox',
+            requirements: 'Dung lượng ~500 MB · RAM 2 GB+',
+            developer: 'ConcernedApe',
+            language: 'Tiếng Anh (Có bản mod Việt hóa)',
+            mode: 'Offline / Online Co-op (1-4 người)',
+          },
           storyline:
             'Bạn thừa kế mảnh đất cũ kỹ của ông nội tại Thung lũng Stardew. Giữa nhịp sống chậm rãi của thị trấn ven biển, bạn vừa khôi phục trang trại hoang sơ, vừa khám phá bí mật của Trung Tâm Cộng Đồng, kết bạn và lập gia đình với cư dân nơi đây.',
           detailedReview: {
@@ -2384,8 +2445,13 @@
           unlockHint: '',
           unlockPassword: '',
           score: '9.5/10',
-          firstImpression:
-            'Vẻ ngoài vẽ tay màu pastel dễ thương tưởng chừng vô hại lại ẩn chứa một câu chuyện nặng tính tâm lý khiến bạn vừa say mê vừa nổi da gà.',
+          specs: {
+            platform: 'PC, Nintendo Switch, PS4, Xbox',
+            requirements: 'Dung lượng ~2 GB · RAM 4 GB',
+            developer: 'OMOCAT',
+            language: 'Tiếng Anh (Có bản Việt hóa)',
+            mode: 'Offline (Chơi đơn)',
+          },
           storyline:
             'Cậu bé sống khép kín Sunny du hành qua Headspace — một thế giới mộng mơ đầy màu sắc cùng những người bạn thời thơ ấu — để đối mặt với sự thật bị chôn giấu suốt bốn năm.',
           detailedReview: {
@@ -2422,8 +2488,13 @@
           unlockHint: 'Gồm 3 chữ cái: đêm (nhập "dem" không dấu)',
           unlockPassword: 'dem',
           score: '9.1/10',
-          firstImpression:
-            'Tiếng mưa rơi tí tách ngoài ô cửa kính hòa quyện cùng nhạc lo-fi dịu nhẹ biến màn hình máy tính thành một quán cà phê thực thụ.',
+          specs: {
+            platform: 'PC, Nintendo Switch, PS4, Xbox',
+            requirements: 'Dung lượng ~600 MB · RAM 2 GB',
+            developer: 'Toge Productions',
+            language: 'Tiếng Anh (Có bản Việt hóa)',
+            mode: 'Offline (Chơi đơn)',
+          },
           storyline:
             'Trong vai barista của một quán cà phê chỉ mở cửa vào ban đêm tại Seattle giả tưởng, bạn trò chuyện với yêu tinh, tiên nữ, ma cà rồng và người sói về tình yêu, công việc và ước mơ.',
           detailedReview: {
@@ -2449,8 +2520,13 @@
           unlockHint: '',
           unlockPassword: '',
           score: '9.4/10',
-          firstImpression:
-            'Không một dòng hội thoại nào nhưng từng khung hình màu nước đẹp như một bức tranh triển lãm khiến mình lặng người suốt 4 tiếng chơi.',
+          specs: {
+            platform: 'PC, Mobile, Nintendo Switch, PS4/PS5',
+            requirements: 'Dung lượng ~4 GB · RAM 4 GB',
+            developer: 'Nomada Studio / Devolver Digital',
+            language: 'Không lời thoại (Giao diện Tiếng Anh / Việt hóa)',
+            mode: 'Offline (Chơi đơn)',
+          },
           storyline:
             'Cô gái trẻ Gris lạc lối trong thế giới nội tâm xám xịt sau mất mát. Qua mỗi chặng đường vượt qua chướng ngại, màu đỏ, xanh, vàng dần trở lại cùng giọng hát của cô.',
           detailedReview: {
@@ -2538,6 +2614,15 @@
         ],
       };
 
+      const DEFAULT_BACKGROUNDS = [
+        {
+          id: 'bg_default_1',
+          name: 'Nền Mặc Định Iihs Verse',
+          url: 'https://i.postimg.cc/4NBn7K36/d92f59918b08f3e8ae48059d6bbbb270.jpg',
+          createdAt: 1700000000000,
+        },
+      ];
+
       // =========================================================================
       // TOKEN ĐỊNH DANH CỤC BỘ & FAVORITES TRÊN LOCALSTORAGE
       // =========================================================================
@@ -2582,6 +2667,21 @@
           desc: 'Bong bóng pastel trong suốt ánh cầu vồng nhẹ nhàng trôi bồng bềnh.',
         },
         {
+          id: 'snow',
+          label: 'Bông tuyết trắng mịn',
+          desc: 'Các hạt tuyết tròn mờ nhẹ, rơi chậm rãi và đung đưa tự nhiên trên nền trang.',
+        },
+        {
+          id: 'fireflies',
+          label: 'Đom đóm phát sáng',
+          desc: 'Các đốm sáng vàng ấm lơ lửng chậm rãi và nhấp nháy dịu mắt (nổi bật ở Dark Mode).',
+        },
+        {
+          id: 'autumn',
+          label: 'Lá phong mùa thu',
+          desc: 'Các chiếc lá cam, vàng ấm nhỏ xinh xoay nhẹ nhàng khi rơi xuống.',
+        },
+        {
           id: 'off',
           label: 'Tắt hiệu ứng',
           desc: 'Tạm tắt hoàn toàn hiệu ứng hạt rơi trên toàn trang web.',
@@ -2591,6 +2691,8 @@
       // =========================================================================
       // TRẠNG THÁI ỨNG DỤNG
       // =========================================================================
+      const GAMES_PER_PAGE = 4;
+
       const state = {
         useFirebase: false,
         useFirebaseAuth: false,
@@ -2606,6 +2708,7 @@
         selectedTag: 'ALL',
         selectedStatus: 'ALL',
         sortBy: 'newest',
+        currentPage: 1,
         isAdminLoggedIn: false,
         activeAdminTab: 'games',
         editingGameId: null,
@@ -2629,6 +2732,9 @@
           paragraphs: [...DEFAULT_PROFILE.paragraphs],
         },
         weatherEffect: 'sakura',
+        backgrounds: [...DEFAULT_BACKGROUNDS],
+        defaultBackgroundId: DEFAULT_BACKGROUNDS[0].id,
+        viewerBackgroundId: localStorage.getItem('iihs_viewer_background_id') || '',
         visitorWeatherEnabled: localStorage.getItem('iihs_visitor_weather_enabled') !== 'false',
         isMusicDockVisible: localStorage.getItem('iihs_music_dock_visible') !== 'false',
         customCursor: localStorage.getItem('iihs_custom_cursor') || 'default',
@@ -2670,7 +2776,9 @@
       function sanitizeUrl(url) {
         if (!url) return '';
         const trimmed = String(url).trim();
-        if (/^(https?:\/\/|data:image\/svg\+xml)/i.test(trimmed)) return trimmed;
+        if (/^(https?:\/\/|data:image\/(?:png|jpe?g|webp|gif|svg\+xml)(?:;charset=[^;,]+)?;base64,|data:image\/svg\+xml)/i.test(trimmed)) {
+          return trimmed;
+        }
         return '';
       }
 
@@ -2828,6 +2936,8 @@
             paragraphs: [...DEFAULT_PROFILE.paragraphs],
           },
           weatherEffect: 'sakura',
+          backgrounds: Object.fromEntries(DEFAULT_BACKGROUNDS.map((b) => [b.id, b])),
+          defaultBackgroundId: DEFAULT_BACKGROUNDS[0].id,
           stats: { visits: 128 },
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
@@ -2890,6 +3000,19 @@
         }
         const validWeatherModes = WEATHER_EFFECT_OPTIONS.map((m) => m.id);
         state.weatherEffect = validWeatherModes.includes(data.weatherEffect) ? data.weatherEffect : 'sakura';
+
+        const rawBackgrounds = data.backgrounds
+          ? Object.values(data.backgrounds)
+              .filter((b) => b && b.id && sanitizeUrl(b.url))
+              .sort((a, b) => (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0))
+          : [];
+        state.backgrounds = rawBackgrounds.length ? rawBackgrounds : [...DEFAULT_BACKGROUNDS];
+        const validBgIds = new Set(state.backgrounds.map((b) => b.id));
+        state.defaultBackgroundId =
+          data.defaultBackgroundId && validBgIds.has(data.defaultBackgroundId)
+            ? data.defaultBackgroundId
+            : state.backgrounds[0].id;
+
         state.stats = data.stats || { visits: 1 };
 
         renderAllUI();
@@ -3001,6 +3124,8 @@
                       paragraphs: [...DEFAULT_PROFILE.paragraphs],
                     },
                     weatherEffect: 'sakura',
+                    backgrounds: Object.fromEntries(DEFAULT_BACKGROUNDS.map((b) => [b.id, b])),
+                    defaultBackgroundId: DEFAULT_BACKGROUNDS[0].id,
                     stats: { visits: 1 },
                   });
                 } else if (firebase.database?.ServerValue?.increment) {
@@ -3100,6 +3225,8 @@
         renderHeaderAvatar();
         renderHeaderStatus();
         renderAccountUI();
+        applyActiveBackground();
+        renderBackgroundPickerUI();
         updateMusicDockVisibilityUI();
         updateCursorUI();
         updateWeatherEffectUI();
@@ -3254,6 +3381,10 @@
             (g.title || '').toLowerCase().includes(q) ||
             (g.shortDesc || '').toLowerCase().includes(q) ||
             (g.storyline || '').toLowerCase().includes(q) ||
+            (g.specs?.platform || '').toLowerCase().includes(q) ||
+            (g.specs?.developer || '').toLowerCase().includes(q) ||
+            (g.specs?.language || '').toLowerCase().includes(q) ||
+            (g.specs?.mode || '').toLowerCase().includes(q) ||
             (g.firstImpression || '').toLowerCase().includes(q) ||
             (g.playStatus || '').toLowerCase().includes(q) ||
             (g.tags || []).some((t) => t.toLowerCase().includes(q));
@@ -3372,17 +3503,135 @@
           </article>`;
       }
 
+      function getPaginationPages(currentPage, totalPages) {
+        if (totalPages <= 7) {
+          return Array.from({ length: totalPages }, (_, idx) => idx + 1);
+        }
+        const pages = [1];
+        const start = Math.max(2, currentPage - 1);
+        const end = Math.min(totalPages - 1, currentPage + 1);
+        if (start > 2) pages.push(start === 3 ? 2 : '...');
+        for (let p = start; p <= end; p++) pages.push(p);
+        if (end < totalPages - 1) pages.push(end === totalPages - 2 ? totalPages - 1 : '...');
+        pages.push(totalPages);
+        return pages;
+      }
+
+      function renderGamesPagination(totalItems, totalPages) {
+        const paginationEl = document.getElementById('games-pagination');
+        if (!paginationEl) return;
+
+        if (totalItems <= GAMES_PER_PAGE || totalPages <= 1) {
+          paginationEl.innerHTML = '';
+          paginationEl.classList.add('hidden');
+          return;
+        }
+
+        const currentPage = state.currentPage;
+        const isFirst = currentPage <= 1;
+        const isLast = currentPage >= totalPages;
+        const pageItems = getPaginationPages(currentPage, totalPages);
+
+        const navBtnBase =
+          'h-9 px-3 rounded-xl text-xs font-bold inline-flex items-center gap-1 border transition-all duration-150 select-none';
+        const navBtnEnabled =
+          'bg-[#FDF2F8] dark:bg-darkCard text-slate-700 dark:text-pink-100 border-[#FF8FBA]/60 dark:border-[#FF8FBA]/35 hover:border-[#EC4899] hover:text-[#EC4899] dark:hover:text-[#FF8FBA] active:scale-95';
+        const navBtnDisabled =
+          'bg-[#FDF2F8]/60 dark:bg-darkCard/50 text-slate-400 dark:text-pink-200/40 border-[#FF8FBA]/30 dark:border-[#FF8FBA]/15 opacity-45 cursor-not-allowed pointer-events-none';
+
+        const pageButtonsHtml = pageItems
+          .map((item) => {
+            if (item === '...') {
+              return `<span class="px-1.5 text-xs font-bold text-[#EC4899]/60 dark:text-[#FF8FBA]/60 select-none" aria-hidden="true">...</span>`;
+            }
+            const isActive = item === currentPage;
+            return `
+              <button
+                type="button"
+                onclick="goToGamesPage(${item})"
+                ${isActive ? 'aria-current="page"' : ''}
+                aria-label="Trang ${item}"
+                class="w-9 h-9 rounded-xl text-xs font-extrabold inline-flex items-center justify-center transition-all duration-150 tabular-nums select-none ${
+                  isActive
+                    ? 'bg-gradient-to-r from-[#FF8FBA] to-[#EC4899] text-white shadow-md shadow-[#EC4899]/30 border border-transparent scale-105'
+                    : 'bg-[#FDF2F8] dark:bg-darkCard text-slate-700 dark:text-pink-100 border border-[#FF8FBA]/55 dark:border-[#FF8FBA]/35 hover:border-[#EC4899] hover:text-[#EC4899] dark:hover:text-[#FF8FBA] hover:-translate-y-0.5 active:scale-95'
+                }"
+              >
+                ${item}
+              </button>`;
+          })
+          .join('');
+
+        paginationEl.classList.remove('hidden');
+        paginationEl.innerHTML = `
+          <div class="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 px-3 py-2 rounded-2xl bg-[#FFF9FC]/95 dark:bg-darkSurface/95 border-2 border-[#FF8FBA]/55 dark:border-[#FF8FBA]/35 shadow-md">
+            <button
+              type="button"
+              onclick="goToGamesPage(${currentPage - 1})"
+              ${isFirst ? 'disabled aria-disabled="true"' : ''}
+              aria-label="Trang trước"
+              class="${navBtnBase} ${isFirst ? navBtnDisabled : navBtnEnabled}"
+            >
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>Trước</span>
+            </button>
+
+            <div class="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5">
+              ${pageButtonsHtml}
+            </div>
+
+            <button
+              type="button"
+              onclick="goToGamesPage(${currentPage + 1})"
+              ${isLast ? 'disabled aria-disabled="true"' : ''}
+              aria-label="Trang sau"
+              class="${navBtnBase} ${isLast ? navBtnDisabled : navBtnEnabled}"
+            >
+              <span>Sau</span>
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>`;
+      }
+
+      function goToGamesPage(page) {
+        const list = getFilteredGames();
+        const totalPages = Math.max(1, Math.ceil(list.length / GAMES_PER_PAGE));
+        const targetPage = Math.min(Math.max(1, Number(page) || 1), totalPages);
+        if (targetPage === state.currentPage) return;
+        state.currentPage = targetPage;
+        renderGamesGrid();
+        const listSection = document.getElementById('games-list-section') || document.getElementById('games-grid');
+        if (listSection) {
+          listSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
       function renderGamesGrid() {
         const grid = document.getElementById('games-grid');
         const empty = document.getElementById('games-empty-state');
         const list = getFilteredGames();
         if (!list.length) {
+          state.currentPage = 1;
           grid.innerHTML = '';
           empty.classList.remove('hidden');
+          renderGamesPagination(0, 0);
           return;
         }
         empty.classList.add('hidden');
-        grid.innerHTML = list.map(buildGameCardHtml).join('');
+
+        const totalPages = Math.max(1, Math.ceil(list.length / GAMES_PER_PAGE));
+        if (state.currentPage > totalPages) state.currentPage = totalPages;
+        if (state.currentPage < 1) state.currentPage = 1;
+
+        const startIndex = (state.currentPage - 1) * GAMES_PER_PAGE;
+        const paginatedList = list.slice(startIndex, startIndex + GAMES_PER_PAGE);
+
+        grid.innerHTML = paginatedList.map(buildGameCardHtml).join('');
+        renderGamesPagination(list.length, totalPages);
       }
 
       function renderFavoritesGrid() {
@@ -3597,12 +3846,76 @@
                 </div>`;
             })()}
 
-            <!-- Cảm nhận mở đầu (First Impression) -->
-            <div class="space-y-2.5">
-              <h2 class="font-display text-xl sm:text-2xl font-bold text-[#EC4899] dark:text-[#FF8FBA]">Cảm Nhận Mở Đầu (First Impression)</h2>
-              <p class="text-sm sm:text-base text-slate-700 dark:text-pink-100/90 leading-relaxed whitespace-pre-line">
-                ${escapeHtml(g.firstImpression || g.shortDesc)}
-              </p>
+            <!-- Thông số Game (Game Specs) -->
+            <div class="space-y-3">
+              <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-[#EC4899] dark:text-[#FF8FBA] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
+                </svg>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-[#EC4899] dark:text-[#FF8FBA]">Thông Số Game</h2>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div class="p-3.5 rounded-2xl bg-white dark:bg-darkCard border border-[#FF8FBA]/55 dark:border-[#FF8FBA]/30 flex items-start gap-3 shadow-sm">
+                  <span class="w-9 h-9 rounded-xl bg-[#FDF2F8] dark:bg-darkSurface border border-[#FF8FBA]/50 text-[#EC4899] dark:text-[#FF8FBA] flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-[11px] font-extrabold uppercase tracking-wide text-[#EC4899] dark:text-[#FF8FBA]">Nền tảng (Platform)</p>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-pink-50 mt-0.5 break-words">${escapeHtml(g.specs?.platform || 'Đang cập nhật')}</p>
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-white dark:bg-darkCard border border-[#FF8FBA]/55 dark:border-[#FF8FBA]/30 flex items-start gap-3 shadow-sm">
+                  <span class="w-9 h-9 rounded-xl bg-[#FDF2F8] dark:bg-darkSurface border border-[#FF8FBA]/50 text-[#EC4899] dark:text-[#FF8FBA] flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-[11px] font-extrabold uppercase tracking-wide text-[#EC4899] dark:text-[#FF8FBA]">Dung lượng / Cấu hình</p>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-pink-50 mt-0.5 break-words">${escapeHtml(g.specs?.requirements || 'Đang cập nhật')}</p>
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-white dark:bg-darkCard border border-[#FF8FBA]/55 dark:border-[#FF8FBA]/30 flex items-start gap-3 shadow-sm">
+                  <span class="w-9 h-9 rounded-xl bg-[#FDF2F8] dark:bg-darkSurface border border-[#FF8FBA]/50 text-[#EC4899] dark:text-[#FF8FBA] flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-[11px] font-extrabold uppercase tracking-wide text-[#EC4899] dark:text-[#FF8FBA]">Nhà phát triển / Phát hành</p>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-pink-50 mt-0.5 break-words">${escapeHtml(g.specs?.developer || 'Đang cập nhật')}</p>
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-white dark:bg-darkCard border border-[#FF8FBA]/55 dark:border-[#FF8FBA]/30 flex items-start gap-3 shadow-sm">
+                  <span class="w-9 h-9 rounded-xl bg-[#FDF2F8] dark:bg-darkSurface border border-[#FF8FBA]/50 text-[#EC4899] dark:text-[#FF8FBA] flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-[11px] font-extrabold uppercase tracking-wide text-[#EC4899] dark:text-[#FF8FBA]">Ngôn ngữ / Việt hóa</p>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-pink-50 mt-0.5 break-words">${escapeHtml(g.specs?.language || 'Đang cập nhật')}</p>
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-white dark:bg-darkCard border border-[#FF8FBA]/55 dark:border-[#FF8FBA]/30 flex items-start gap-3 shadow-sm sm:col-span-2 lg:col-span-2">
+                  <span class="w-9 h-9 rounded-xl bg-[#FDF2F8] dark:bg-darkSurface border border-[#FF8FBA]/50 text-[#EC4899] dark:text-[#FF8FBA] flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-[11px] font-extrabold uppercase tracking-wide text-[#EC4899] dark:text-[#FF8FBA]">Chế độ chơi</p>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-pink-50 mt-0.5 break-words">${escapeHtml(g.specs?.mode || 'Đang cập nhật')}</p>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <!-- Cốt truyện (Storyline) -->
@@ -4243,11 +4556,13 @@
 
       function handleSearchInput(val) {
         state.searchQuery = val;
+        state.currentPage = 1;
         renderGamesGrid();
       }
 
       function handleSortChange(val) {
         state.sortBy = val;
+        state.currentPage = 1;
         renderGamesGrid();
       }
 
@@ -4257,12 +4572,14 @@
 
       function selectTagFilter(tag) {
         state.selectedTag = tag;
+        state.currentPage = 1;
         renderTagFilters();
         renderGamesGrid();
       }
 
       function handleStatusFilterChange(status) {
         state.selectedStatus = status || 'ALL';
+        state.currentPage = 1;
         renderTagFilters();
         renderGamesGrid();
       }
@@ -4271,6 +4588,7 @@
         state.searchQuery = '';
         state.selectedTag = 'ALL';
         state.selectedStatus = 'ALL';
+        state.currentPage = 1;
         document.getElementById('search-input').value = '';
         renderTagFilters();
         renderGamesGrid();
@@ -5135,9 +5453,34 @@
                   </div>
                 </div>
 
-                <div>
-                  <label class="block text-xs font-bold mb-1">Cảm nhận mở đầu (First Impression)</label>
-                  <textarea id="adm-game-impression" rows="2" class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-darkCard border border-[#FF8FBA]/60">${escapeHtml(editGame?.firstImpression || '')}</textarea>
+                <!-- Thông số Game (Game Specs) -->
+                <div class="p-4 rounded-xl bg-white dark:bg-darkCard border border-[#FF8FBA]/60 space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold text-[#EC4899] dark:text-[#FF8FBA]">Thông số Game</span>
+                    <span class="text-[11px] text-slate-500 dark:text-pink-200/75">Điền nhanh thông tin cơ bản</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                      <label class="block text-[11px] font-bold mb-1">Nền tảng (Platform)</label>
+                      <input id="adm-spec-platform" type="text" value="${escapeHtml(editGame?.specs?.platform || '')}" placeholder="VD: PC, Mobile, Switch, PS5..." class="w-full px-3 py-2 rounded-xl text-xs bg-[#FDF2F8] dark:bg-darkSurface border border-[#FF8FBA]/60" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-bold mb-1">Dung lượng / Cấu hình yêu cầu</label>
+                      <input id="adm-spec-requirements" type="text" value="${escapeHtml(editGame?.specs?.requirements || '')}" placeholder="VD: 15GB, RAM 8GB..." class="w-full px-3 py-2 rounded-xl text-xs bg-[#FDF2F8] dark:bg-darkSurface border border-[#FF8FBA]/60" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-bold mb-1">Nhà phát triển / Phát hành</label>
+                      <input id="adm-spec-developer" type="text" value="${escapeHtml(editGame?.specs?.developer || '')}" placeholder="VD: ConcernedApe, Team Cherry..." class="w-full px-3 py-2 rounded-xl text-xs bg-[#FDF2F8] dark:bg-darkSurface border border-[#FF8FBA]/60" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-bold mb-1">Ngôn ngữ / Việt hóa</label>
+                      <input id="adm-spec-language" type="text" value="${escapeHtml(editGame?.specs?.language || '')}" placeholder="VD: Tiếng Anh, Có Việt hóa..." class="w-full px-3 py-2 rounded-xl text-xs bg-[#FDF2F8] dark:bg-darkSurface border border-[#FF8FBA]/60" />
+                    </div>
+                    <div class="sm:col-span-2">
+                      <label class="block text-[11px] font-bold mb-1">Chế độ chơi</label>
+                      <input id="adm-spec-mode" type="text" value="${escapeHtml(editGame?.specs?.mode || '')}" placeholder="VD: Offline, Online, Co-op..." class="w-full px-3 py-2 rounded-xl text-xs bg-[#FDF2F8] dark:bg-darkSurface border border-[#FF8FBA]/60" />
+                    </div>
+                  </div>
                 </div>
 
                 <div>
@@ -5533,6 +5876,177 @@
                   }
                 </div>
               </div>
+
+              <!-- Khu vực Quản Lý Hình Nền (Background) toàn trang -->
+              <div class="lg:col-span-12 pt-4 border-t border-[#FF8FBA]/40 space-y-5">
+                <div class="p-5 rounded-2xl bg-[#FDF2F8] dark:bg-darkSurface border border-[#FF8FBA]/60 dark:border-[#FF8FBA]/35 space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h4 class="font-display text-lg font-bold text-slate-900 dark:text-white">
+                        Quản Lý Hình Nền (Background)
+                      </h4>
+                      <p class="text-xs text-slate-500 dark:text-pink-200/80">
+                        Thêm hình nền bằng link ảnh hoặc tải ảnh từ máy, chọn nền mặc định toàn trang và đồng bộ cho mọi người xem.
+                      </p>
+                    </div>
+                    <span class="text-xs font-bold text-[#EC4899] dark:text-[#FF8FBA]">
+                      ${state.useFirebase ? 'Đồng bộ trực tiếp lên Firebase' : 'Lưu cục bộ (Local Demo)'}
+                    </span>
+                  </div>
+
+                  <form onsubmit="adminAddBackground(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                    <div class="lg:col-span-8 space-y-3">
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label class="block text-xs font-bold mb-1">Tên gợi nhớ *</label>
+                          <input
+                            id="adm-bg-name"
+                            type="text"
+                            required
+                            maxlength="60"
+                            placeholder="VD: Vườn Hoa Anh Đào Pastel"
+                            class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-darkCard border border-[#FF8FBA]/60 focus:outline-none focus:ring-2 focus:ring-[#EC4899]"
+                          />
+                        </div>
+                        <div>
+                          <label class="block text-xs font-bold mb-1">Dán link ảnh (Hỗ trợ Google Drive)</label>
+                          <input
+                            id="adm-bg-url"
+                            type="text"
+                            oninput="handleAdminBgUrlInput(this.value)"
+                            placeholder="https://... hoặc link Google Drive"
+                            class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-darkCard border border-[#FF8FBA]/60 focus:outline-none focus:ring-2 focus:ring-[#EC4899]"
+                          />
+                        </div>
+                      </div>
+
+                      <div class="flex flex-wrap items-center gap-3">
+                        <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-darkCard border border-[#FF8FBA]/70 text-[#EC4899] dark:text-[#FF8FBA] hover:bg-pink-50 dark:hover:bg-pink-950/40 cursor-pointer transition-colors">
+                          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                          </svg>
+                          <span>Tải ảnh từ máy lên</span>
+                          <input
+                            id="adm-bg-file"
+                            type="file"
+                            accept="image/*"
+                            onchange="handleAdminBgFileUpload(this)"
+                            class="hidden"
+                          />
+                        </label>
+                        <span id="adm-bg-file-status" class="text-xs font-semibold text-slate-500 dark:text-pink-200/80">
+                          Hoặc dán trực tiếp URL ở ô bên trên
+                        </span>
+                        <button
+                          type="button"
+                          id="adm-bg-clear-file-btn"
+                          onclick="clearAdminBgUpload()"
+                          class="hidden text-xs font-bold text-rose-500 hover:underline"
+                        >
+                          Xóa ảnh vừa tải
+                        </button>
+                      </div>
+
+                      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                        <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-pink-100 cursor-pointer">
+                          <input id="adm-bg-set-default" type="checkbox" class="accent-[#EC4899] rounded" />
+                          <span>Đặt làm nền mặc định cho toàn trang ngay khi thêm</span>
+                        </label>
+                        <button
+                          type="submit"
+                          class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#FF8FBA] to-[#EC4899] hover:opacity-95 shadow-sm transition-opacity"
+                        >
+                          + Thêm vào Bộ sưu tập
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Khung xem trước ảnh nền mới -->
+                    <div class="lg:col-span-4 space-y-1.5">
+                      <span class="block text-xs font-bold text-slate-600 dark:text-pink-200">Xem trước hình nền mới</span>
+                      <div class="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-white dark:bg-darkCard border-2 border-dashed border-[#FF8FBA]/60 flex items-center justify-center">
+                        <img
+                          id="adm-bg-preview"
+                          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/%3E"
+                          alt="Xem trước hình nền"
+                          referrerpolicy="no-referrer"
+                          class="hidden w-full h-full object-cover"
+                        />
+                        <span id="adm-bg-preview-empty" class="text-xs text-slate-400 dark:text-pink-200/60 px-4 text-center">
+                          Dán link ảnh hoặc tải tệp để xem trước
+                        </span>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+
+                <!-- Danh sách bộ sưu tập hình nền hiện có -->
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <h4 class="font-bold text-sm text-slate-800 dark:text-white">
+                      Bộ Sưu Tập Hình Nền (${(state.backgrounds || []).length})
+                    </h4>
+                    <span class="text-xs text-slate-500 dark:text-pink-200/75">
+                      Khách mới vào web sẽ thấy nền có nhãn <strong>Mặc định toàn trang</strong>
+                    </span>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    ${(state.backgrounds || [])
+                      .map((bg) => {
+                        const isDefault = bg.id === state.defaultBackgroundId;
+                        const resolvedBgUrl = convertDriveImageUrl(bg.url);
+                        return `
+                          <div class="rounded-2xl overflow-hidden bg-white dark:bg-darkCard border-2 transition-all flex flex-col ${
+                            isDefault
+                              ? 'border-[#EC4899] shadow-md shadow-[#EC4899]/15'
+                              : 'border-[#FF8FBA]/45 dark:border-[#FF8FBA]/25'
+                          }">
+                            <div class="relative aspect-[16/10] bg-pink-100 dark:bg-darkSurface overflow-hidden">
+                              <img
+                                src="${escapeHtml(resolvedBgUrl)}"
+                                alt="${escapeHtml(bg.name)}"
+                                referrerpolicy="no-referrer"
+                                class="w-full h-full object-cover"
+                              />
+                              ${
+                                isDefault
+                                  ? `<span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold bg-[#EC4899] text-white shadow">Mặc định toàn trang</span>`
+                                  : ''
+                              }
+                            </div>
+                            <div class="p-3.5 flex-1 flex flex-col justify-between gap-3">
+                              <div class="min-w-0">
+                                <p class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(bg.name)}</p>
+                              </div>
+                              <div class="flex items-center justify-between gap-2">
+                                <button
+                                  type="button"
+                                  onclick="adminSetDefaultBackground('${escapeHtml(bg.id)}')"
+                                  ${isDefault ? 'disabled' : ''}
+                                  class="flex-1 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
+                                    isDefault
+                                      ? 'bg-[#FDF2F8] dark:bg-pink-950/50 text-[#EC4899] dark:text-[#FF8FBA] border border-[#FF8FBA]/60 cursor-default'
+                                      : 'bg-gradient-to-r from-[#FF8FBA] to-[#EC4899] text-white hover:opacity-95'
+                                  }"
+                                >
+                                  ${isDefault ? 'Đang là mặc định' : 'Đặt làm mặc định'}
+                                </button>
+                                <button
+                                  type="button"
+                                  onclick="adminDeleteBackground('${escapeHtml(bg.id)}')"
+                                  class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 dark:bg-rose-950/50 text-rose-500 hover:bg-rose-500 hover:text-white transition-colors shrink-0"
+                                >
+                                  Xóa
+                                </button>
+                              </div>
+                            </div>
+                          </div>`;
+                      })
+                      .join('')}
+                  </div>
+                </div>
+              </div>
             </div>`;
         } else if (state.activeAdminTab === 'effects') {
           const currentMode = state.weatherEffect || 'sakura';
@@ -5548,7 +6062,7 @@
                   </span>
                 </div>
                 <p class="text-xs text-slate-600 dark:text-pink-200/85">
-                  Chọn 1 trong 4 chế độ dưới đây để áp dụng ngay cho toàn bộ khách ghé thăm. Khách vẫn có nút nhỏ dưới nút Dark Mode để tự bật/tắt trên thiết bị của họ.
+                  Chọn 1 trong ${WEATHER_EFFECT_OPTIONS.length} chế độ dưới đây để áp dụng ngay cho toàn bộ khách ghé thăm. Khách vẫn có nút trong Menu tiện ích để tự bật/tắt trên thiết bị của họ.
                 </p>
               </div>
 
@@ -5588,9 +6102,13 @@
       }
 
       async function adminSetWeatherEffect(mode) {
+        if (!state.isAdminLoggedIn) {
+          showToast('Vui lòng mở khóa quyền Admin trước.', 'error');
+          return;
+        }
         const valid = WEATHER_EFFECT_OPTIONS.some((m) => m.id === mode);
         if (!valid) return;
-        await dbWrite('weatherEffect', mode);
+        if (!(await dbWrite('weatherEffect', mode))) return;
         const opt = WEATHER_EFFECT_OPTIONS.find((m) => m.id === mode);
         showToast(mode === 'off' ? 'Đã tắt hiệu ứng hạt rơi toàn trang.' : `Đã bật hiệu ứng: ${opt.label}`);
       }
@@ -5628,7 +6146,13 @@
           unlockQuestion: document.getElementById('adm-game-question').value.trim(),
           unlockHint: document.getElementById('adm-game-hint').value.trim(),
           unlockPassword: document.getElementById('adm-game-pass').value.trim(),
-          firstImpression: document.getElementById('adm-game-impression').value.trim(),
+          specs: {
+            platform: document.getElementById('adm-spec-platform').value.trim(),
+            requirements: document.getElementById('adm-spec-requirements').value.trim(),
+            developer: document.getElementById('adm-spec-developer').value.trim(),
+            language: document.getElementById('adm-spec-language').value.trim(),
+            mode: document.getElementById('adm-spec-mode').value.trim(),
+          },
           storyline: document.getElementById('adm-game-story').value.trim(),
           detailedReview: {
             gameplay: document.getElementById('adm-rev-gameplay').value.trim(),
@@ -5827,6 +6351,341 @@
       }
 
       // =========================================================================
+      // QUẢN LÝ & ĐỔI HÌNH NỀN (BACKGROUND) - ADMIN & NGƯỜI XEM
+      // =========================================================================
+      let pendingAdminBgUploadDataUrl = '';
+
+      function getResolvedActiveBackground() {
+        const list = state.backgrounds && state.backgrounds.length ? state.backgrounds : DEFAULT_BACKGROUNDS;
+        const defaultBg = list.find((b) => b.id === state.defaultBackgroundId) || list[0] || DEFAULT_BACKGROUNDS[0];
+        const viewerId = state.viewerBackgroundId || localStorage.getItem('iihs_viewer_background_id') || '';
+        if (viewerId) {
+          const chosen = list.find((b) => b.id === viewerId);
+          if (chosen) {
+            return { bg: chosen, isCustomViewerChoice: chosen.id !== defaultBg.id, defaultBg };
+          }
+        }
+        return { bg: defaultBg, isCustomViewerChoice: false, defaultBg };
+      }
+
+      function applyActiveBackground() {
+        const { bg } = getResolvedActiveBackground();
+        const resolvedUrl = convertDriveImageUrl(bg.url) || DEFAULT_BACKGROUNDS[0].url;
+        const cssUrl = `url("${resolvedUrl.replace(/"/g, '%22')}")`;
+        document.documentElement.style.setProperty('--bg-image', cssUrl);
+        const layer = document.getElementById('site-bg-layer');
+        if (layer) {
+          layer.style.backgroundImage = cssUrl;
+        }
+      }
+
+      function renderBackgroundPickerUI() {
+        const list = state.backgrounds && state.backgrounds.length ? state.backgrounds : DEFAULT_BACKGROUNDS;
+        const { bg: activeBg, isCustomViewerChoice } = getResolvedActiveBackground();
+
+        const nameEl = document.getElementById('active-bg-name');
+        if (nameEl) nameEl.textContent = activeBg?.name || 'Nền Mặc Định';
+
+        const resetBtn = document.getElementById('viewer-bg-reset-btn');
+        if (resetBtn) {
+          resetBtn.classList.toggle('opacity-50', !isCustomViewerChoice);
+          resetBtn.disabled = !isCustomViewerChoice;
+        }
+
+        const grid = document.getElementById('background-options-grid');
+        if (!grid) return;
+        grid.innerHTML = list
+          .map((bg) => {
+            const isSelected = bg.id === activeBg.id;
+            const isDefault = bg.id === state.defaultBackgroundId;
+            const thumbUrl = convertDriveImageUrl(bg.url);
+            return `
+              <button
+                type="button"
+                onclick="selectViewerBackground('${escapeHtml(bg.id)}')"
+                class="group rounded-xl overflow-hidden border-2 text-left transition-all flex flex-col ${
+                  isSelected
+                    ? 'border-[#EC4899] ring-2 ring-[#FF8FBA]/50 bg-[#FDF2F8] dark:bg-darkCard shadow-sm'
+                    : 'border-[#FF8FBA]/40 bg-white/85 dark:bg-darkSurface hover:border-[#EC4899]'
+                }"
+              >
+                <div class="relative aspect-[16/10] w-full bg-pink-100 dark:bg-darkCard overflow-hidden">
+                  <img
+                    src="${escapeHtml(thumbUrl)}"
+                    alt="${escapeHtml(bg.name)}"
+                    referrerpolicy="no-referrer"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  ${
+                    isSelected
+                      ? `<span class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-[#EC4899] text-white text-[10px] font-bold flex items-center justify-center shadow">&#10003;</span>`
+                      : ''
+                  }
+                  ${
+                    isDefault
+                      ? `<span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded-md bg-black/60 text-white text-[9px] font-bold">Mặc định</span>`
+                      : ''
+                  }
+                </div>
+                <div class="px-2 py-1.5">
+                  <p class="text-[11px] font-bold text-slate-700 dark:text-pink-100 truncate">${escapeHtml(bg.name)}</p>
+                </div>
+              </button>`;
+          })
+          .join('');
+      }
+
+      function selectViewerBackground(bgId) {
+        const list = state.backgrounds && state.backgrounds.length ? state.backgrounds : DEFAULT_BACKGROUNDS;
+        const target = list.find((b) => b.id === bgId);
+        if (!target) return;
+        state.viewerBackgroundId = target.id;
+        localStorage.setItem('iihs_viewer_background_id', target.id);
+        applyActiveBackground();
+        renderBackgroundPickerUI();
+        spawnSparkleBurst(window.innerWidth - 90, 120, 12);
+        showToast(`Đã đổi Background sang "${target.name}"!`);
+      }
+
+      function resetViewerBackground() {
+        state.viewerBackgroundId = '';
+        localStorage.removeItem('iihs_viewer_background_id');
+        applyActiveBackground();
+        renderBackgroundPickerUI();
+        showToast('Đã quay về Background mặc định của trang!');
+      }
+
+      function toggleBackgroundPickerPanel() {
+        const panel = document.getElementById('background-picker-panel');
+        const btn = document.getElementById('menu-bg-toggle-btn');
+        const themePanel = document.getElementById('theme-swatch-panel');
+        const themeBtn = document.getElementById('theme-picker-toggle-btn');
+        const cursorPanel = document.getElementById('cursor-picker-panel');
+        const cursorBtn = document.getElementById('menu-cursor-toggle-btn');
+        if (!panel) return;
+        const willOpen = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden', !willOpen);
+        if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        if (willOpen) {
+          renderBackgroundPickerUI();
+          if (themePanel && !themePanel.classList.contains('hidden')) {
+            themePanel.classList.add('hidden');
+            if (themeBtn) themeBtn.setAttribute('aria-expanded', 'false');
+          }
+          if (cursorPanel && !cursorPanel.classList.contains('hidden')) {
+            cursorPanel.classList.add('hidden');
+            if (cursorBtn) cursorBtn.setAttribute('aria-expanded', 'false');
+          }
+        }
+      }
+
+      function initBackground() {
+        state.viewerBackgroundId = localStorage.getItem('iihs_viewer_background_id') || '';
+        applyActiveBackground();
+        renderBackgroundPickerUI();
+      }
+
+      function updateAdminBgPreview(rawUrl) {
+        const img = document.getElementById('adm-bg-preview');
+        const emptyEl = document.getElementById('adm-bg-preview-empty');
+        if (!img || !emptyEl) return;
+        const converted = convertDriveImageUrl(rawUrl);
+        if (converted) {
+          img.src = converted;
+          img.classList.remove('hidden');
+          emptyEl.classList.add('hidden');
+        } else {
+          img.classList.add('hidden');
+          emptyEl.classList.remove('hidden');
+        }
+      }
+
+      function handleAdminBgUrlInput(val) {
+        if (val.trim() && pendingAdminBgUploadDataUrl) {
+          pendingAdminBgUploadDataUrl = '';
+          const fileInput = document.getElementById('adm-bg-file');
+          const statusEl = document.getElementById('adm-bg-file-status');
+          const clearBtn = document.getElementById('adm-bg-clear-file-btn');
+          if (fileInput) fileInput.value = '';
+          if (statusEl) statusEl.textContent = 'Hoặc dán trực tiếp URL ở ô bên trên';
+          if (clearBtn) clearBtn.classList.add('hidden');
+        }
+        updateAdminBgPreview(val);
+      }
+
+      function clearAdminBgUpload() {
+        pendingAdminBgUploadDataUrl = '';
+        const fileInput = document.getElementById('adm-bg-file');
+        const urlInput = document.getElementById('adm-bg-url');
+        const statusEl = document.getElementById('adm-bg-file-status');
+        const clearBtn = document.getElementById('adm-bg-clear-file-btn');
+        if (fileInput) fileInput.value = '';
+        if (statusEl) statusEl.textContent = 'Hoặc dán trực tiếp URL ở ô bên trên';
+        if (clearBtn) clearBtn.classList.add('hidden');
+        updateAdminBgPreview(urlInput ? urlInput.value : '');
+      }
+
+      function compressImageFileToDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('Không thể đọc tệp ảnh.'));
+          reader.onload = () => {
+            const rawDataUrl = String(reader.result || '');
+            if (
+              (file.type === 'image/svg+xml' || file.type === 'image/gif') &&
+              rawDataUrl.length <= 650000
+            ) {
+              resolve(rawDataUrl);
+              return;
+            }
+            const img = new Image();
+            img.onerror = () => reject(new Error('Tệp ảnh không hợp lệ.'));
+            img.onload = () => {
+              const maxDim = 1600;
+              let { width, height } = img;
+              if (width > maxDim || height > maxDim) {
+                const ratio = Math.min(maxDim / width, maxDim / height);
+                width = Math.round(width * ratio);
+                height = Math.round(height * ratio);
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.max(1, width);
+              canvas.height = Math.max(1, height);
+              const ctx = canvas.getContext('2d');
+              if (!ctx) {
+                resolve(rawDataUrl);
+                return;
+              }
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              let out = canvas.toDataURL('image/webp', 0.84);
+              if (!out.startsWith('data:image/webp')) {
+                out = canvas.toDataURL('image/jpeg', 0.84);
+              }
+              if (out.length > 1400000) {
+                out = canvas.toDataURL('image/jpeg', 0.72);
+              }
+              resolve(out);
+            };
+            img.src = rawDataUrl;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function handleAdminBgFileUpload(inputEl) {
+        const file = inputEl?.files?.[0];
+        if (!file) return;
+        if (!file.type || !file.type.startsWith('image/')) {
+          showToast('Vui lòng chọn tệp hình ảnh hợp lệ (JPG, PNG, WEBP, GIF...).', 'error');
+          inputEl.value = '';
+          return;
+        }
+        const statusEl = document.getElementById('adm-bg-file-status');
+        const clearBtn = document.getElementById('adm-bg-clear-file-btn');
+        if (statusEl) statusEl.textContent = 'Đang xử lý & tối ưu ảnh...';
+        try {
+          const dataUrl = await compressImageFileToDataUrl(file);
+          if (dataUrl.length > 1800000) {
+            showToast('Ảnh quá lớn, vui lòng chọn ảnh nhẹ hơn hoặc dán link ảnh.', 'error');
+            clearAdminBgUpload();
+            return;
+          }
+          pendingAdminBgUploadDataUrl = dataUrl;
+          const urlInput = document.getElementById('adm-bg-url');
+          if (urlInput) urlInput.value = '';
+          const nameInput = document.getElementById('adm-bg-name');
+          if (nameInput && !nameInput.value.trim()) {
+            nameInput.value = file.name.replace(/\.[^/.]+$/, '').slice(0, 60);
+          }
+          if (statusEl) statusEl.textContent = `Đã chọn: ${file.name}`;
+          if (clearBtn) clearBtn.classList.remove('hidden');
+          updateAdminBgPreview(dataUrl);
+        } catch (err) {
+          console.error('Background upload error:', err);
+          showToast(err?.message || 'Không thể tải ảnh này lên.', 'error');
+          clearAdminBgUpload();
+        }
+      }
+
+      async function persistBackgroundCollection(nextBackgrounds, nextDefaultId) {
+        const bgMap = Object.fromEntries(nextBackgrounds.map((b) => [b.id, b]));
+        if (!(await dbWrite('backgrounds', bgMap))) return false;
+        if (!(await dbWrite('defaultBackgroundId', nextDefaultId))) return false;
+        return true;
+      }
+
+      async function adminAddBackground(e) {
+        e.preventDefault();
+        if (!state.isAdminLoggedIn) {
+          showToast('Vui lòng mở khóa quyền Admin trước.', 'error');
+          return;
+        }
+        const name = (document.getElementById('adm-bg-name')?.value || '').trim();
+        const urlInputVal = (document.getElementById('adm-bg-url')?.value || '').trim();
+        const finalUrl = pendingAdminBgUploadDataUrl || urlInputVal;
+        const setAsDefault = Boolean(document.getElementById('adm-bg-set-default')?.checked);
+
+        if (!name) {
+          showToast('Vui lòng nhập tên gợi nhớ cho hình nền.', 'error');
+          return;
+        }
+        if (!finalUrl || !sanitizeUrl(finalUrl)) {
+          showToast('Vui lòng dán link ảnh hợp lệ (https://...) hoặc tải ảnh từ máy.', 'error');
+          return;
+        }
+
+        const newBg = {
+          id: 'bg_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+          name,
+          url: finalUrl,
+          createdAt: Date.now(),
+        };
+        const currentList = state.backgrounds && state.backgrounds.length ? [...state.backgrounds] : [...DEFAULT_BACKGROUNDS];
+        const nextList = [...currentList, newBg];
+        const nextDefaultId = setAsDefault ? newBg.id : state.defaultBackgroundId || nextList[0].id;
+
+        if (!(await persistBackgroundCollection(nextList, nextDefaultId))) return;
+        pendingAdminBgUploadDataUrl = '';
+        showToast(setAsDefault ? `Đã thêm "${name}" và đặt làm nền mặc định!` : `Đã thêm hình nền "${name}"!`);
+      }
+
+      async function adminSetDefaultBackground(bgId) {
+        if (!state.isAdminLoggedIn) {
+          showToast('Vui lòng mở khóa quyền Admin trước.', 'error');
+          return;
+        }
+        const currentList = state.backgrounds && state.backgrounds.length ? [...state.backgrounds] : [...DEFAULT_BACKGROUNDS];
+        const target = currentList.find((b) => b.id === bgId);
+        if (!target) return;
+        if (!(await persistBackgroundCollection(currentList, target.id))) return;
+        showToast(`Đã đặt "${target.name}" làm hình nền mặc định toàn trang!`);
+      }
+
+      async function adminDeleteBackground(bgId) {
+        if (!state.isAdminLoggedIn) {
+          showToast('Vui lòng mở khóa quyền Admin trước.', 'error');
+          return;
+        }
+        const currentList = state.backgrounds && state.backgrounds.length ? [...state.backgrounds] : [...DEFAULT_BACKGROUNDS];
+        if (currentList.length <= 1) {
+          showToast('Cần giữ lại ít nhất 1 hình nền cho trang web.', 'error');
+          return;
+        }
+        const nextList = currentList.filter((b) => b.id !== bgId);
+        const nextDefaultId =
+          state.defaultBackgroundId === bgId || !nextList.some((b) => b.id === state.defaultBackgroundId)
+            ? nextList[0].id
+            : state.defaultBackgroundId;
+
+        if (!(await persistBackgroundCollection(nextList, nextDefaultId))) return;
+        if (state.viewerBackgroundId === bgId) {
+          state.viewerBackgroundId = '';
+          localStorage.removeItem('iihs_viewer_background_id');
+        }
+        showToast('Đã xóa hình nền khỏi bộ sưu tập.');
+      }
+
+      // =========================================================================
       // LIGHT / DARK MODE + COLOR THEME + MENU NỔI ĐẦU TRANG
       // =========================================================================
       const COLOR_THEMES = {
@@ -5873,13 +6732,21 @@
         const btn = document.getElementById('theme-picker-toggle-btn');
         const cursorPanel = document.getElementById('cursor-picker-panel');
         const cursorBtn = document.getElementById('menu-cursor-toggle-btn');
+        const bgPanel = document.getElementById('background-picker-panel');
+        const bgBtn = document.getElementById('menu-bg-toggle-btn');
         if (!panel) return;
         const willOpen = panel.classList.contains('hidden');
         panel.classList.toggle('hidden', !willOpen);
         if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-        if (willOpen && cursorPanel && !cursorPanel.classList.contains('hidden')) {
-          cursorPanel.classList.add('hidden');
-          if (cursorBtn) cursorBtn.setAttribute('aria-expanded', 'false');
+        if (willOpen) {
+          if (cursorPanel && !cursorPanel.classList.contains('hidden')) {
+            cursorPanel.classList.add('hidden');
+            if (cursorBtn) cursorBtn.setAttribute('aria-expanded', 'false');
+          }
+          if (bgPanel && !bgPanel.classList.contains('hidden')) {
+            bgPanel.classList.add('hidden');
+            if (bgBtn) bgBtn.setAttribute('aria-expanded', 'false');
+          }
         }
       }
 
@@ -5894,6 +6761,7 @@
         renderAccountUI();
         updateMusicDockVisibilityUI();
         updateCursorUI();
+        renderBackgroundPickerUI();
       }
 
       function closeHeaderMenu() {
@@ -6019,6 +6887,8 @@
         const btn = document.getElementById('menu-cursor-toggle-btn');
         const themePanel = document.getElementById('theme-swatch-panel');
         const themeBtn = document.getElementById('theme-picker-toggle-btn');
+        const bgPanel = document.getElementById('background-picker-panel');
+        const bgBtn = document.getElementById('menu-bg-toggle-btn');
         if (!panel) return;
         const willOpen = panel.classList.contains('hidden');
         panel.classList.toggle('hidden', !willOpen);
@@ -6028,6 +6898,10 @@
           if (themePanel && !themePanel.classList.contains('hidden')) {
             themePanel.classList.add('hidden');
             if (themeBtn) themeBtn.setAttribute('aria-expanded', 'false');
+          }
+          if (bgPanel && !bgPanel.classList.contains('hidden')) {
+            bgPanel.classList.add('hidden');
+            if (bgBtn) bgBtn.setAttribute('aria-expanded', 'false');
           }
         }
       }
@@ -6716,6 +7590,55 @@
           };
         }
 
+        if (mode === 'snow') {
+          return {
+            x,
+            y,
+            radius: Math.random() * 4.2 + 2.4,
+            vy: Math.random() * 0.45 + 0.35,
+            vx: (Math.random() - 0.5) * 0.22,
+            swayAmp: Math.random() * 0.5 + 0.18,
+            phase: Math.random() * Math.PI * 2,
+            phaseSpeed: Math.random() * 0.02 + 0.01,
+            alpha: Math.random() * 0.32 + 0.5,
+          };
+        }
+
+        if (mode === 'fireflies') {
+          return {
+            x: Math.random() * w,
+            y: Math.random() * h,
+            radius: Math.random() * 4.2 + 3.4,
+            vx: (Math.random() - 0.5) * 0.34,
+            vy: (Math.random() - 0.5) * 0.26 - 0.06,
+            swayAmp: Math.random() * 0.32 + 0.12,
+            phase: Math.random() * Math.PI * 2,
+            phaseSpeed: Math.random() * 0.022 + 0.012,
+            blinkPhase: Math.random() * Math.PI * 2,
+            blinkSpeed: Math.random() * 0.03 + 0.016,
+          };
+        }
+
+        if (mode === 'autumn') {
+          const colors = ['#FB923C', '#F97316', '#FBBF24', '#F59E0B', '#EF4444'];
+          return {
+            x,
+            y,
+            size: Math.random() * 4.8 + 6.2,
+            vy: Math.random() * 0.62 + 0.52,
+            vx: (Math.random() - 0.3) * 0.42,
+            swayAmp: Math.random() * 0.78 + 0.32,
+            phase: Math.random() * Math.PI * 2,
+            phaseSpeed: Math.random() * 0.024 + 0.014,
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.03,
+            flip: Math.random() * Math.PI * 2,
+            flipSpeed: Math.random() * 0.024 + 0.012,
+            alpha: Math.random() * 0.24 + 0.68,
+            color: colors[Math.floor(Math.random() * colors.length)],
+          };
+        }
+
         // bubbles
         const rimColors = ['#FF8FBA', '#F9A8D4', '#C4B5FD', '#A5F3FC', '#FFFFFF'];
         return {
@@ -6738,6 +7661,9 @@
           sakura: isMobile ? 18 : 30,
           stars: isMobile ? 22 : 38,
           bubbles: isMobile ? 14 : 22,
+          snow: isMobile ? 22 : 36,
+          fireflies: isMobile ? 16 : 26,
+          autumn: isMobile ? 15 : 25,
           off: 0,
         };
         const count = counts[mode] || 0;
@@ -6819,6 +7745,81 @@
         ctx.restore();
       }
 
+      function drawSoftSnowflake(ctx, p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.globalAlpha = p.alpha;
+
+        const r = p.radius;
+        const grad = ctx.createRadialGradient(0, 0, r * 0.1, 0, 0, r);
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.98)');
+        grad.addColorStop(0.55, 'rgba(248, 250, 255, 0.65)');
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawFirefly(ctx, p) {
+        const blink = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(p.blinkPhase));
+        const glowR = p.radius * 2.4;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.globalAlpha = blink;
+
+        const grad = ctx.createRadialGradient(0, 0, p.radius * 0.15, 0, 0, glowR);
+        grad.addColorStop(0, 'rgba(254, 249, 195, 1)');
+        grad.addColorStop(0.35, 'rgba(253, 224, 71, 0.58)');
+        grad.addColorStop(0.7, 'rgba(251, 191, 36, 0.18)');
+        grad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(0, 0, glowR, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#FEF9C3';
+        ctx.beginPath();
+        ctx.arc(0, 0, Math.max(1.4, p.radius * 0.34), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawMapleLeaf(ctx, p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.scale(1, 0.65 + 0.35 * Math.abs(Math.cos(p.flip)));
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+
+        const s = p.size;
+        ctx.beginPath();
+        ctx.moveTo(0, -s);
+        ctx.lineTo(s * 0.22, -s * 0.48);
+        ctx.lineTo(s * 0.82, -s * 0.52);
+        ctx.lineTo(s * 0.45, -s * 0.08);
+        ctx.lineTo(s * 0.92, s * 0.22);
+        ctx.lineTo(s * 0.32, s * 0.34);
+        ctx.lineTo(s * 0.42, s * 0.72);
+        ctx.lineTo(s * 0.06, s * 0.56);
+        ctx.lineTo(0.05 * s, s * 0.95);
+        ctx.lineTo(-0.05 * s, s * 0.95);
+        ctx.lineTo(-s * 0.06, s * 0.56);
+        ctx.lineTo(-s * 0.42, s * 0.72);
+        ctx.lineTo(-s * 0.32, s * 0.34);
+        ctx.lineTo(-s * 0.92, s * 0.22);
+        ctx.lineTo(-s * 0.45, -s * 0.08);
+        ctx.lineTo(-s * 0.82, -s * 0.52);
+        ctx.lineTo(-s * 0.22, -s * 0.48);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
       function renderWeatherFrame() {
         if (!weatherCanvas || !weatherCtx) return;
         const mode = getEffectiveWeatherMode();
@@ -6847,6 +7848,21 @@
             drawWeatherStar(weatherCtx, p);
           } else if (mode === 'bubbles') {
             drawDreamyBubble(weatherCtx, p);
+          } else if (mode === 'snow') {
+            drawSoftSnowflake(weatherCtx, p);
+          } else if (mode === 'fireflies') {
+            p.y += Math.cos(p.phase * 0.8) * 0.2;
+            p.blinkPhase += p.blinkSpeed;
+            drawFirefly(weatherCtx, p);
+            if (p.y < -30) p.y = h + 24;
+            else if (p.y > h + 30) p.y = -24;
+            if (p.x < -30) p.x = w + 24;
+            else if (p.x > w + 30) p.x = -24;
+            continue;
+          } else if (mode === 'autumn') {
+            p.rot += p.rotSpeed;
+            p.flip += p.flipSpeed;
+            drawMapleLeaf(weatherCtx, p);
           }
 
           if (p.y > h + 28 || p.x < -36 || p.x > w + 36) {
@@ -6949,6 +7965,7 @@
       // Khởi động ứng dụng
       window.addEventListener('DOMContentLoaded', () => {
         initTheme();
+        initBackground();
         initCursor();
         initMusicDockVisibility();
         initSparkleCanvas();
